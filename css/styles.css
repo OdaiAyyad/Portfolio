@@ -43,6 +43,23 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .burger { display: none; width: 40px; height: 40px; flex-direction: column; justify-content: center; align-items: center; gap: 5px; }
 .burger span { width: 22px; height: 2px; background: var(--text); }
 
+/* ---------- floating dock: navigation on computer screens ---------- */
+.dock { display: none; position: fixed; left: 50%; bottom: 14px; translate: -50% 0; z-index: 40; gap: 6px; padding: 8px 10px; border-radius: 20px; border: 1px solid var(--line); background: rgba(23, 15, 51, .8); backdrop-filter: blur(14px); box-shadow: 0 12px 36px rgba(0, 0, 0, .45); }
+.dock a { position: relative; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 13px; border: 1px solid var(--line2); background: var(--card-deep); color: var(--sub); transition: background .2s, border-color .2s, color .2s; }
+.dock a:hover { border-color: var(--cyan); color: #fff; }
+.dock a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+.dock a.on { background: linear-gradient(135deg, var(--cyan), var(--violet)); border-color: transparent; color: #0b0718; }
+.dock svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.dock span { position: absolute; bottom: calc(100% + 14px); left: 50%; translate: -50% 0; padding: 3px 9px; border-radius: 7px; background: #fff; color: #0b0718; font-size: 12px; font-weight: 700; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.dock a:focus-visible span { opacity: 1; }
+@media (hover: hover) { .dock a:hover span { opacity: 1; } }
+@media (min-width: 901px) {
+    body.docked { --top: 0px; }
+    .docked .top { display: none; }
+    .docked .dock { display: flex; }
+    .docked main { padding-bottom: 70px; }
+}
+
 /* ---------- hero ---------- */
 .hero { min-height: 100vh; min-height: 100svh; max-width: 1300px; margin: 0 auto; padding: calc(var(--top) + 24px) clamp(18px, 4vw, 40px) 40px; display: grid; grid-template-columns: 1.15fr 1fr; gap: 30px; align-items: center; }
 .kicker { font: 700 12px 'JetBrains Mono', monospace; letter-spacing: .18em; text-transform: uppercase; color: var(--cyan); }
@@ -80,6 +97,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 #tip { position: absolute; left: 0; top: 0; z-index: 20; padding: 4px 10px; border-radius: 8px; background: #fff; color: #0b0718; font-size: 12px; font-weight: 700; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .2s; }
 #tip.show { opacity: 1; }
 #readout { position: absolute; left: 0; right: 0; bottom: -14px; text-align: center; font-size: 12px; color: var(--cyan); min-height: 18px; pointer-events: none; }
+@media (min-width: 901px) and (max-height: 760px) {
+    .docked .hero { padding-bottom: 88px; }
+    .docked .orb { max-width: min(560px, 100vh - 150px); }
+}
 
 /* ---------- about ---------- */
 .about { max-width: 1140px; min-height: 90vh; margin: 0 auto; padding: calc(var(--top) + 40px) 24px 60px; display: flex; flex-direction: column; justify-content: center; }

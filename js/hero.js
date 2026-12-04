@@ -38,7 +38,7 @@ const field = $('#field');
 function onScroll() {
     let current = 'home';
     for (const s of $$('main > section')) if (s.getBoundingClientRect().top <= innerHeight * .4) current = s.id;
-    for (const a of $$('.links a')) a.classList.toggle('on', a.hash === `#${current}`);
+    for (const a of $$('.links a, .dock a')) a.classList.toggle('on', a.hash === `#${current}`);
     const p = clamp(scrollY / (document.documentElement.scrollHeight - innerHeight || 1));
     $('.signal').style.width = `${p * 100}%`;
     $('.signal').style.opacity = p > .005 ? 1 : 0;

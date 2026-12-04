@@ -16,6 +16,7 @@ project.html          Detail page for a project: project.html?p=<id>
 css/styles.css        All styles; theme colours are variables in :root
 js/
   hero.js             Navigation, About text and the neural sphere
+  dock.js             Floating dock, the navigation on computer screens
   skills.js, projects.js, experience.js, education.js, volunteering.js, contact.js
                       One file per section
   projects-data.js    Project content, shared by both pages
