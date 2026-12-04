@@ -15,7 +15,7 @@
         { by: 'Unihance', title: 'Statistics &amp; Data Modeling', certs: [['Statistics', FILE('unihance-statistics')], ['Modeling', FILE('unihance-modelling')]] },
         { by: 'IBM · edX', title: 'Python Basics for Data Science', certs: [['Verify', 'https://courses.edx.org/certificates/259f3e05c6454cb0bb258d0568c24201']] },
         { by: 'Qafza', title: 'Power BI', certs: [['Certificate', FILE('qafza-power-bi')]] },
-        { by: 'AWS · Udacity', title: 'AWS Machine Learning Foundations 2022', certs: [['Certificate', FILE('udacity-aws-machine-learning-foundations')], ['Verify', 'https://confirm.udacity.com/KR2RKFZD']] }
+        { by: 'AWS · Udacity', title: 'AWS Machine Learning Foundations 2022', certs: [['Certificate', FILE('udacity-aws-machine-learning-foundations')]] }
     ];
     const PATH = {
         by: 'Unihance learning path · Dec 2024', title: 'Artificial Intelligence, from zero to professional',
