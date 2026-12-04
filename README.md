@@ -20,6 +20,7 @@ js/
                       One file per section
   projects-data.js    Project content, shared by both pages
   project.js          Builds the project detail page
+  hero-text.js        Typed slogan and the email copy icon
   background.js, name-labels.js, to-top.js, shared.js, main.js
 assets/
   Odai_Ayyad_Resume.pdf

@@ -307,10 +307,9 @@ function formName() {
         g.font = `900 ${style.fontSize} Orbitron, sans-serif`;
         g.letterSpacing = style.letterSpacing;
         g.textBaseline = 'middle';
-        g.textAlign = phone.matches ? 'center' : 'left';
         const lh = parseFloat(style.lineHeight);
-        ['ODAI', 'AYYAD'].forEach((t, i) => g.fillText(t, phone.matches ? w / 2 : 20, 20 + lh * (i + .5)));
-        const data = g.getImageData(0, 0, w, h).data, step = phone.matches ? 3 : 4, points = [];
+        g.fillText(h1.textContent, 20, 20 + lh / 2);
+        const data = g.getImageData(0, 0, w, h).data, step = phone.matches ? 2 : 4, points = [];
         for (let y = 0; y < h; y += step) for (let x = 0; x < w; x += step) if (data[(y * w + x) * 4 + 3] > 128) points.push([x, y, Math.random() * w, Math.random() * h]);
         const t0 = performance.now();
         const tick = (now) => {
