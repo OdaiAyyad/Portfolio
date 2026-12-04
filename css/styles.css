@@ -212,7 +212,7 @@ a.p-btn:hover { border-color: var(--cyan); background: rgba(var(--cyan-rgb), .14
 .e-tiles article { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 13px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
 .e-tiles small { font-size: 11px; font-weight: 700; color: var(--cyan); }
 .e-tiles b { font-size: 14px; flex: 1; }
-.e-tiles .wide { grid-column: 1 / -1; }
+.e-tiles .wide { grid-column: span 2; }
 .e-certs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 #educationBody .e-certs .p-btn { padding: 3px 9px; border-radius: 8px; font-size: 11px; }
 
@@ -363,6 +363,7 @@ main { counter-reset: part; }
     .e-core:not(.with-net) > svg { grid-column: 1; grid-row: 1 / span 5; width: 36px; height: 36px; padding: 8px; }
     .e-tiles { grid-template-columns: 1fr 1fr; gap: 6px; }
     .e-tiles article { padding: 10px; }
+    .e-tiles .wide, .e-tiles article:nth-last-child(2) { grid-column: 1 / -1; }
     .e-tiles b { font-size: 12px; }
     .e-certs { gap: 4px; }
     #educationBody .e-certs .p-btn { padding: 5px 8px; }

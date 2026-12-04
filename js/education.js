@@ -5,7 +5,7 @@
     const DEGREE = { title: 'B.Sc. in Artificial Intelligence and Data Science', place: 'Tafila Technical University · Jordan', dates: 'Oct 2020 - Oct 2024' };
     const FILE = (name) => `assets/certificates/${name}.pdf`;
     const PROGRAMS = [
-        { title: 'AI/ML Program', place: 'Samsung Innovation Campus · Remote', dates: 'Aug 2025 - Oct 2025' },
+        { title: 'AI/ML Program', place: 'Samsung Innovation Campus · Remote', dates: 'Aug 2025 - Oct 2025', certs: [['Certificate', FILE('samsung-innovation-campus-ai')]] },
         { title: 'Professional Development for Tech Roles', place: 'Correlation One · Remote', dates: 'Oct 2024 - Jan 2025', note: '100+ hours · Top 20% Honors', certs: [['Certificate', FILE('correlation-one-professional-development')]] }
     ];
     const COURSES = [
@@ -14,7 +14,8 @@
         { by: 'Unihance', title: 'LLMs &amp; GPT' },
         { by: 'Unihance', title: 'Statistics &amp; Data Modeling', certs: [['Statistics', FILE('unihance-statistics')], ['Modeling', FILE('unihance-modelling')]] },
         { by: 'IBM · edX', title: 'Python Basics for Data Science', certs: [['Verify', 'https://courses.edx.org/certificates/259f3e05c6454cb0bb258d0568c24201']] },
-        { by: 'Qafza', title: 'Power BI' }
+        { by: 'Qafza', title: 'Power BI', certs: [['Certificate', FILE('qafza-power-bi')]] },
+        { by: 'AWS · Udacity', title: 'AWS Machine Learning Foundations 2022', certs: [['Certificate', FILE('udacity-aws-machine-learning-foundations')], ['Verify', 'https://confirm.udacity.com/KR2RKFZD']] }
     ];
     const PATH = {
         by: 'Unihance learning path · Dec 2024', title: 'Artificial Intelligence, from zero to professional',
