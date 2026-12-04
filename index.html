@@ -1,597 +1,104 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Odai Ayyad - Quality Assurance Officer | AI &amp; Data Science</title>
-    <meta name="description" content="Odai Ayyad, AI and Data Science graduate in Amman, Jordan: LLM applications, AI agents, machine learning, computer vision and quality assurance.">
-    <meta name="theme-color" content="#070a1a">
-    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-
-    <!-- Meta Tags for LinkedIn Preview -->
-    <meta property="og:title" content="Odai Ayyad - Quality Assurance Officer | AI &amp; Data Science">
-    <meta property="og:description" content="Portfolio of Odai Ayyad: software testing, API testing, QA automation, and AI projects.">
-    <meta property="og:url" content="https://odaiayyad.github.io/Portfolio/">
-
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Odai Ayyad · AI &amp; Data Science</title>
+<meta name="description" content="Odai Ayyad, AI and Data Science graduate in Amman, Jordan: LLM applications, AI agents, applied machine learning, computer vision and quality assurance.">
+<meta name="theme-color" content="#0b0718">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Odai Ayyad · AI &amp; Data Science">
+<meta property="og:description" content="Odai Ayyad, AI and Data Science graduate in Amman, Jordan: LLM applications, AI agents, applied machine learning, computer vision and quality assurance.">
+<meta property="og:url" content="https://odaiayyad.github.io/Portfolio/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Inter:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+<canvas id="field" aria-hidden="true"></canvas>
 
-    <!-- LOADING SCREEN -->
-    <div class="loader" id="loader">
-        <div class="loader-content">
-            <div class="loader-prism">
-                <div class="prism-face"></div>
-                <div class="prism-face"></div>
-                <div class="prism-face"></div>
-            </div>
-            <div class="loader-text">Loading Portfolio...</div>
-        </div>
-    </div>
+<header class="top">
+    <a class="logo" href="#home">ODAI AYYAD</a>
+    <button class="burger" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="links" aria-label="Sections"></nav>
+    <i class="signal"></i>
+</header>
 
-    <!-- HEADER -->
-    <header class="header">
-        <nav class="nav">
-            <a href="#home" class="logo">ODAI AYYAD</a>
-            <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primaryNavigation">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-            <ul class="nav-links" id="primaryNavigation">
-                <li><a href="#about">About</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#growth">Growth</a></li>
-                <li><a href="#volunteering">Volunteering</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
-    </header>
-
-    <div class="bg-animation" id="bgAnimation"></div>
-
-    <!-- HERO -->
+<main>
     <section class="hero" id="home">
-        <div class="hero-content">
-            <div class="hero-name" tabindex="0" aria-label="Odai Ayyad specialties">
-                <h1>ODAI AYYAD</h1>
-                <span class="hero-label label-ai">AI</span>
-                <span class="hero-label label-qa">QA</span>
-                <span class="hero-label label-rag">RAG</span>
-                <span class="hero-label label-cv">Computer Vision</span>
-                <span class="hero-label label-auto">Automation</span>
+        <div class="copy">
+            <p class="kicker">AI &amp; Data Science · Amman</p>
+            <div class="name" tabindex="0"><h1>ODAI<br>AYYAD</h1><canvas id="dots" aria-hidden="true"></canvas></div>
+            <h2>LLM Applications | AI Agents | Applied Machine Learning</h2>
+            <p class="pitch">I build LLM applications and AI agents, and I test software like someone who expects it to break.</p>
+            <div class="btns">
+                <a class="btn main" href="#projects">See My AI Projects</a>
+                <a class="btn" href="assets/Odai_Ayyad_Resume.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/></svg>Download Resume</a>
             </div>
-            <h2>Quality Assurance Officer | AI &amp; Data Science</h2>
-            <p>Engineering Intelligence, Ensuring Quality</p>
-            <div class="hero-social">
-                <a href="https://linkedin.com/in/odai-ayyad" target="_blank" rel="noopener" class="social-btn" aria-label="LinkedIn">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"></path>
-                    </svg>
-                </a>
-                <a href="https://github.com/odaiayyad" target="_blank" rel="noopener" class="social-btn" aria-label="GitHub">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"></path>
-                    </svg>
-                </a>
-                <button class="social-btn copy-trigger" data-copy="odai.ayyad.work@gmail.com" aria-label="Copy email">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M0 3v18h24v-18h-24zm6.623 7.929l-4.623 5.712v-9.458l4.623 3.746zm-4.141-5.929h19.035l-9.517 7.713-9.518-7.713zm5.694 7.188l3.824 3.099 3.83-3.104 5.612 6.817h-18.779l5.513-6.812zm9.208-1.264l4.616-3.741v9.348l-4.616-5.607z"></path>
-                    </svg>
-                </button>
+            <div class="social">
+                <a href="https://linkedin.com/in/odai-ayyad" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="https://github.com/OdaiAyyad" target="_blank" rel="noopener">GitHub</a>
+                <a href="mailto:odai.ayyad.work@gmail.com">Email</a>
             </div>
-            <div class="hero-buttons">
-                <a href="assets/Odai_Ayyad_Resume.pdf" download class="btn btn-primary">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                        <polyline points="7 10 12 15 17 10"></polyline>
-                        <line x1="12" y1="15" x2="12" y2="3"></line>
-                    </svg>
-                    Download Resume
-                </a>
-                <a href="#contact" class="btn btn-secondary">
-                    <span>Get in Touch</span>
-                    <span class="btn-arrow" aria-hidden="true">-&gt;</span>
-                </a>
-            </div>
+        </div>
+        <div class="orb">
+            <canvas id="sphere" role="img" aria-label="A rotating network of connected neurons carrying my tools"></canvas>
+            <div id="tools"></div>
+            <div id="tip" class="mono" aria-live="polite"></div>
+            <p id="readout" class="mono"></p>
         </div>
     </section>
 
-    <!-- ABOUT -->
-    <section id="about">
-        <h2 class="section-title">About Me</h2>
-        <div class="about-content">
-            <p>I'm a Quality Assurance Officer based in Amman, Jordan, with a B.Sc. in Artificial Intelligence and Data Science. I test web applications, administrative platforms, and REST APIs, reporting defects in Jira and validating APIs in Postman.</p>
-
-            <p>Alongside testing, I build projects in test automation (Playwright, Jest), machine learning, computer vision, and LLM-based tools, including an AI-assisted internal QA workspace. I'm open to roles in software quality, AI and data, or automation.</p>
-
-        </div>
+    <section class="about" id="about">
+        <h2 class="title">About</h2>
+        <div id="aboutBody"></div>
     </section>
 
-    <!-- TECH STACK -->
-    <section id="tech-stack" class="developer-dashboard" aria-label="Developer dashboard">
-        <div class="dashboard-main-grid">
-            <article class="dashboard-card tech-dashboard-card">
-                <div class="dashboard-card-head">
-                    <span class="dashboard-label">
-                        <span aria-hidden="true">{ }</span>
-                        Tech Stack
-                    </span>
-                </div>
-                <div class="dashboard-tech-rail" aria-label="Primary technologies">
-                    <div class="dashboard-tech-track">
-                        <div class="dashboard-tech-group">
-                            <span class="dashboard-tech-icon" title="Python"><img class="tech-icon" src="assets/icons/tech/python.svg" alt=""></span>
-                            <span class="dashboard-tech-icon" title="TensorFlow"><img class="tech-icon" src="assets/icons/tech/tensorflow.svg" alt=""></span>
-                            <span class="dashboard-tech-icon" title="PyTorch"><img class="tech-icon" src="assets/icons/tech/pytorch.svg" alt=""></span>
-                            <span class="dashboard-tech-icon" title="OpenCV"><img class="tech-icon" src="assets/icons/tech/opencv.svg" alt=""></span>
-                            <span class="dashboard-tech-icon" title="OpenAI"><img class="tech-icon" src="assets/icons/tech/openai.svg" alt=""></span>
-                            <span class="dashboard-tech-icon" title="LangChain"><img class="tech-icon" src="assets/icons/tech/langchain.svg" alt=""></span>
-                            <span class="dashboard-tech-icon" title="LangGraph"><img class="tech-icon" src="assets/icons/tech/langgraph.svg" alt=""></span>
-                            <span class="dashboard-tech-icon" title="Postman"><img class="tech-icon" src="assets/icons/tech/postman.svg" alt=""></span>
-                            <span class="dashboard-tech-icon" title="Jira"><img class="tech-icon" src="assets/icons/tech/jira.svg" alt=""></span>
-                            <span class="dashboard-tech-icon" title="Docker"><img class="tech-icon" src="assets/icons/tech/docker.svg" alt=""></span>
-                            <span class="dashboard-tech-icon" title="Git"><img class="tech-icon" src="assets/icons/tech/git.svg" alt=""></span>
-                        </div>
-                        <div class="dashboard-tech-group" aria-hidden="true">
-                            <span class="dashboard-tech-icon"><img class="tech-icon" src="assets/icons/tech/python.svg" alt=""></span>
-                            <span class="dashboard-tech-icon"><img class="tech-icon" src="assets/icons/tech/tensorflow.svg" alt=""></span>
-                            <span class="dashboard-tech-icon"><img class="tech-icon" src="assets/icons/tech/pytorch.svg" alt=""></span>
-                            <span class="dashboard-tech-icon"><img class="tech-icon" src="assets/icons/tech/opencv.svg" alt=""></span>
-                            <span class="dashboard-tech-icon"><img class="tech-icon" src="assets/icons/tech/openai.svg" alt=""></span>
-                            <span class="dashboard-tech-icon"><img class="tech-icon" src="assets/icons/tech/langchain.svg" alt=""></span>
-                            <span class="dashboard-tech-icon"><img class="tech-icon" src="assets/icons/tech/langgraph.svg" alt=""></span>
-                            <span class="dashboard-tech-icon"><img class="tech-icon" src="assets/icons/tech/postman.svg" alt=""></span>
-                            <span class="dashboard-tech-icon"><img class="tech-icon" src="assets/icons/tech/jira.svg" alt=""></span>
-                            <span class="dashboard-tech-icon"><img class="tech-icon" src="assets/icons/tech/docker.svg" alt=""></span>
-                            <span class="dashboard-tech-icon"><img class="tech-icon" src="assets/icons/tech/git.svg" alt=""></span>
-                        </div>
-                    </div>
-                </div>
-                <div class="dashboard-copy">
-                    <h2>Tech stack I mainly use</h2>
-                    <p>Focused on Python, computer vision, agentic AI, workflow automation, and reliable quality engineering.</p>
-                </div>
-            </article>
-
-            <article class="dashboard-card location-dashboard-card">
-                <div class="dashboard-card-head">
-                    <span class="dashboard-label">
-                        <span aria-hidden="true">&#8982;</span>
-                        Location
-                    </span>
-                    <span class="dashboard-meta">Amman, Jordan</span>
-                </div>
-                <div class="dashboard-map" aria-label="Themed map showing Amman, Jordan">
-                    <img class="location-map-image" src="assets/location-map.webp" alt="" loading="lazy">
-                    <div class="map-city-label" aria-hidden="true">
-                        <span></span>
-                        Amman
-                    </div>
-                </div>
-            </article>
-        </div>
+    <section class="skills" id="skills">
+        <h2 class="title">Skills</h2>
+        <div id="skillsBody"></div>
     </section>
 
-    <!-- PROJECTS -->
-    <section id="projects">
-        <div class="projects-heading">
-            <h2 class="section-title">Featured Projects</h2>
-            <div class="projects-controls" aria-label="Project carousel controls">
-                <button class="project-scroll-btn project-scroll-btn-prev" id="projectScrollPrev" type="button" aria-label="Scroll projects left">
-                    <span aria-hidden="true">&lt;</span>
-                </button>
-                <button class="project-scroll-btn project-scroll-btn-next" id="projectScrollNext" type="button" aria-label="Scroll projects right">
-                    <span aria-hidden="true">&gt;</span>
-                </button>
-            </div>
-        </div>
-        <div class="projects-carousel">
-            <div class="projects-grid" id="projectsGrid" aria-live="polite"></div>
-        </div>
+    <section class="projects" id="projects">
+        <h2 class="title">Projects</h2>
+        <div id="projectsBody"></div>
     </section>
 
-    <!-- EXPERIENCE -->
-    <section id="experience">
-        <h2 class="section-title">Professional Experience</h2>
-        <div class="timeline">
-            <div class="timeline-item">
-                <div class="experience-head">
-                    <div>
-                        <h3>Quality Assurance Officer</h3>
-                        <h4>Jo Academy</h4>
-                        <span class="experience-location">Amman, Jordan</span>
-                    </div>
-                    <div class="timeline-date">Jan 2026 - Present</div>
-                </div>
-                <ul>
-                    <li>Reported 390+ bugs in Jira and tested 680+ work items across the web application, admin platform, and backend APIs, with reproduction steps, expected and actual results, and evidence</li>
-                    <li>Validate REST APIs in Postman, covering responses, edge cases, permissions, error handling, and status codes</li>
-                    <li>Run manual, regression, and exploratory testing on web and admin features, and retest fixes returned by developers</li>
-                    <li>Built an AI-assisted internal QA workspace (Claude Code, Node.js, Jest, Playwright) to speed up test design, execution evidence, and bug drafting</li>
-                </ul>
-                <div class="experience-tech">
-                    <span><img class="tech-icon" src="assets/icons/tech/jira.svg" alt="">Jira</span>
-                    <span><img class="tech-icon" src="assets/icons/tech/postman.svg" alt="">Postman</span>
-                    <span><img class="tech-icon" src="assets/icons/tech/manual.svg" alt="">Manual Testing</span>
-                    <span><img class="tech-icon" src="assets/icons/tech/apitest.svg" alt="">API Testing</span>
-                    <span><img class="tech-icon" src="assets/icons/tech/playwright.svg" alt="">Playwright</span>
-                </div>
-            </div>
-
-            <div class="timeline-item">
-                <div class="experience-head">
-                    <div>
-                        <h3>Data Annotator Freelance</h3>
-                        <h4>Alignerr - Labelbox</h4>
-                        <span class="experience-location">Remote</span>
-                    </div>
-                    <div class="timeline-date">Jan 2025 - Oct 2025</div>
-                </div>
-                <ul>
-                    <li>Applied structured rubrics to rate and compare LLM responses for quality, relevance, and instruction adherence</li>
-                    <li>Annotated video streams and segmented voice transcripts with millisecond-level timestamps for model training data</li>
-                </ul>
-                <div class="experience-tech">
-                    <span><img class="tech-icon" src="assets/icons/tech/evaluation.svg" alt="">Response Evaluation</span>
-                    <span><img class="tech-icon" src="assets/icons/tech/annotation.svg" alt="">Video Annotation</span>
-                    <span><img class="tech-icon" src="assets/icons/tech/dataquality.svg" alt="">Data Quality</span>
-                </div>
-            </div>
-
-            <div class="timeline-item">
-                <div class="experience-head">
-                    <div>
-                        <h3>Fab Lab Intern</h3>
-                        <h4>The Makerspace - Crown Prince Foundation</h4>
-                        <span class="experience-location">Jordan</span>
-                    </div>
-                    <div class="timeline-date">Mar 2025 - Nov 2025</div>
-                </div>
-                <ul>
-                    <li>Designed and modeled 20+ complex 2D and 3D projects using Fusion 360</li>
-                    <li>Operated laser cutters, vinyl cutters, CNC machines, and 3D printers</li>
-                    <li>Applied digital fabrication techniques for rapid prototyping and manufacturing</li>
-                </ul>
-                <div class="experience-tech">
-                    <span><img class="tech-icon" src="assets/icons/tech/fusion360.svg" alt="">Fusion 360</span>
-                    <span><img class="tech-icon" src="assets/icons/tech/printing3d.svg" alt="">3D Printing</span>
-                    <span><img class="tech-icon" src="assets/icons/tech/cnc.svg" alt="">CNC</span>
-                    <span><img class="tech-icon" src="assets/icons/tech/laser.svg" alt="">Laser Cutting</span>
-                </div>
-            </div>
-
-            <div class="timeline-item">
-                <div class="experience-head">
-                    <div>
-                        <h3>AI Intern</h3>
-                        <h4>Unihance</h4>
-                        <span class="experience-location">Jordan</span>
-                    </div>
-                    <div class="timeline-date">Nov 2024 - Jun 2025</div>
-                </div>
-                <ul>
-                    <li>Trained machine learning and deep learning models with Python, Pandas, and Scikit-learn</li>
-                    <li>Built LLM prototypes with LangChain and the OpenAI API, including RAG and agentic workflows</li>
-                </ul>
-                <div class="experience-tech">
-                    <span><img class="tech-icon" src="assets/icons/tech/python.svg" alt="">Python</span>
-                    <span><img class="tech-icon" src="assets/icons/tech/scikitlearn.svg" alt="">Scikit-learn</span>
-                    <span><img class="tech-icon" src="assets/icons/tech/langchain.svg" alt="">LangChain</span>
-                    <span><img class="tech-icon" src="assets/icons/tech/rag.svg" alt="">RAG</span>
-                </div>
-            </div>
-        </div>
+    <section class="experience" id="experience">
+        <h2 class="title">Experience</h2>
+        <div id="experienceBody"></div>
     </section>
 
-    <!-- SKILLS -->
-    <section id="skills">
-        <h2 class="section-title">Technical Skills</h2>
-        <div class="skills-grid">
-            <div class="skill-category">
-                <div class="skill-category-head">
-                    <span class="skill-category-icon">AI</span>
-                    <h3>LLMs &amp; AI Agents</h3>
-                </div>
-                <div class="skill-tags">
-                    <span class="skill-tag"><img class="tech-icon" src="assets/icons/tech/openai.svg" alt="">OpenAI API</span>
-                    <span class="skill-tag"><img class="tech-icon" src="assets/icons/tech/claude.svg" alt="">Claude Code</span>
-                    <span class="skill-tag"><img class="tech-icon" src="assets/icons/tech/agents.svg" alt="">AI Agents</span>
-                    <span class="skill-tag"><img class="tech-icon" src="assets/icons/tech/prompt.svg" alt="">Prompt Engineering</span>
-                    <span class="skill-tag"><img class="tech-icon" src="assets/icons/tech/vectordb.svg" alt="">Vector Databases</span>
-                    <span class="skill-tag"><img class="tech-icon" src="assets/icons/tech/embeddings.svg" alt="">Embeddings</span>
-                </div>
-            </div>
-
-            <div class="skill-category">
-                <div class="skill-category-head">
-                    <span class="skill-category-icon">ML</span>
-                    <h3>AI &amp; ML</h3>
-                </div>
-                <div class="skill-tags">
-                    <span class="skill-tag"><img class="tech-icon" src="assets/icons/tech/ultralytics.svg" alt="">YOLOv11</span>
-                    <span class="skill-tag"><img class="tech-icon" src="assets/icons/tech/opencv.svg" alt="">OpenCV</span>
-                    <span class="skill-tag"><img class="tech-icon" src="assets/icons/tech/tensorflow.svg" alt="">TensorFlow</span>
-                    <span class="skill-tag"><img class="tech-icon" src="assets/icons/tech/keras.svg" alt="">Keras</span>
-                    <span class="skill-tag"><img class="tech-icon" src="assets/icons/tech/scikitlearn.svg" alt="">Scikit-learn</span>
-                    <span class="skill-tag"><img class="tech-icon" src="assets/icons/tech/transformers.svg" alt="">Transformers</span>
-                    <span class="skill-tag"><img class="tech-icon" src="assets/icons/tech/rag.svg" alt="">RAG</span>
-                    <span class="skill-tag"><img class="tech-icon" src="assets/icons/tech/langchain.svg" alt="">LangChain</span>
-                    <span class="skill-tag"><img class="tech-icon" src="assets/icons/tech/langgraph.svg" alt="">LangGraph</span>
-                </div>
-            </div>
-
-            <div class="skill-category">
-                <div class="skill-category-head">
-                    <span class="skill-category-icon">QA</span>
-                    <h3>Testing &amp; Development</h3>
-                </div>
-                <div class="skill-tags">
-                    <span class="skill-tag"><img class="tech-icon" src="assets/icons/tech/python.svg" alt="">Python</span>
-                    <span class="skill-tag"><img class="tech-icon" src="assets/icons/tech/cplusplus.svg" alt="">C++</span>
-                    <span class="skill-tag"><img class="tech-icon" src="assets/icons/tech/git.svg" alt="">Git</span>
-                    <span class="skill-tag"><img class="tech-icon" src="assets/icons/tech/postman.svg" alt="">Postman</span>
-                    <span class="skill-tag"><img class="tech-icon" src="assets/icons/tech/restapi.svg" alt="">REST APIs</span>
-                    <span class="skill-tag"><img class="tech-icon" src="assets/icons/tech/manual.svg" alt="">Manual Testing</span>
-                    <span class="skill-tag"><img class="tech-icon" src="assets/icons/tech/regression.svg" alt="">Regression Testing</span>
-                    <span class="skill-tag"><img class="tech-icon" src="assets/icons/tech/exploratory.svg" alt="">Exploratory Testing</span>
-                    <span class="skill-tag"><img class="tech-icon" src="assets/icons/tech/apitest.svg" alt="">API Testing</span>
-                    <span class="skill-tag"><img class="tech-icon" src="assets/icons/tech/jira.svg" alt="">Jira</span>
-                    <span class="skill-tag"><img class="tech-icon" src="assets/icons/tech/playwright.svg" alt="">Playwright</span>
-                    <span class="skill-tag"><img class="tech-icon" src="assets/icons/tech/jest.svg" alt="">Jest</span>
-                    <span class="skill-tag"><img class="tech-icon" src="assets/icons/tech/docker.svg" alt="">Docker</span>
-                    <span class="skill-tag"><img class="tech-icon" src="assets/icons/tech/nodejs.svg" alt="">Node.js</span>
-                    <span class="skill-tag"><img class="tech-icon" src="assets/icons/tech/n8n.svg" alt="">N8N</span>
-                </div>
-            </div>
-        </div>
+    <section class="education" id="education">
+        <h2 class="title">Education</h2>
+        <div id="educationBody"></div>
     </section>
 
-    <!-- GROWTH -->
-    <section id="growth">
-        <div class="growth-heading">
-            <span class="section-kicker">Learning</span>
-            <h2 class="section-title">Continuous Growth</h2>
-        </div>
-        <div class="learning-column">
-            <h3>Education &amp; Training</h3>
-            <div class="learning-list">
-                <article class="learning-item">
-                    <span class="learning-date">Oct 2020 - Oct 2024</span>
-                    <h4>B.Sc. in Artificial Intelligence and Data Science</h4>
-                    <p>Tafila Technical University, Jordan</p>
-                </article>
-                <article class="learning-item">
-                    <span class="learning-date">Aug 2025 - Oct 2025</span>
-                    <h4>AI and Machine Learning Program</h4>
-                    <p>Samsung Innovation Campus (SIC)</p>
-                </article>
-                <article class="learning-item">
-                    <span class="learning-date">Oct 2024 - Jan 2025</span>
-                    <h4>Professional Development Training</h4>
-                    <p>Correlation One - USAID</p>
-                </article>
-                <article class="learning-item">
-                    <span class="learning-date">Unihance</span>
-                    <h4>AI Agents, Transformers, LLMs & GPT</h4>
-                    <p>Focused tracks in modern AI engineering foundations.</p>
-                </article>
-                <article class="learning-item">
-                    <span class="learning-date">edX / Qafza</span>
-                    <h4>Python for Data Science & Power BI</h4>
-                    <p>Data, analytics, and reporting fundamentals.</p>
-                </article>
-            </div>
-        </div>
+    <section class="volunteering" id="volunteering">
+        <h2 class="title">Volunteering</h2>
+        <div id="volunteeringBody"></div>
     </section>
 
-    <!-- VOLUNTEERING -->
-    <section id="volunteering">
-        <h2 class="section-title">Volunteering Experience</h2>
-        <div class="timeline volunteer-section-timeline">
-            <div class="timeline-item volunteer-timeline-item">
-                <div class="experience-head">
-                    <div>
-                        <h3>Vice-Chairman</h3>
-                        <h4>IEEE Young Professionals Jordan Affinity Group</h4>
-                        <span class="experience-location">Jordan</span>
-                    </div>
-                    <div class="timeline-date">Mar 2024 - Now</div>
-                </div>
-                <ul>
-                    <li>Led logistics and program coordination for YP Mentoring-Meet 2024, delivering a structured program for 60+ attendees.</li>
-                    <li>Represented IEEE YP Jordan at Xpand Conference 2024, engaging with 1,000+ attendees.</li>
-                    <li>Recruited and onboarded 30+ new volunteers, strengthening team capabilities.</li>
-                </ul>
-            </div>
-
-            <div class="volunteer-extra timeline-extra" id="volunteerExtra" hidden>
-                <div class="timeline-item volunteer-timeline-item">
-                    <div class="experience-head">
-                        <div>
-                            <h3>Head of Logistics</h3>
-                            <h4>IEEE Middle East Students and Young Professionals Congress</h4>
-                            <span class="experience-location">Jordan</span>
-                        </div>
-                        <div class="timeline-date">Jul 2023 - Mar 2024</div>
-                    </div>
-                    <ul>
-                        <li>Led logistics for MESYP 2023 with 250+ attendees, managing registration, ambassadors, venue decoration, transportation, and accommodations.</li>
-                        <li>Coordinated 40+ volunteers across five sub-teams, ensuring smooth event operations and attendee experience.</li>
-                        <li>Organized transportation and accommodations for 10+ international participants and speakers.</li>
-                    </ul>
-                </div>
-
-                <div class="timeline-item volunteer-timeline-item">
-                    <div class="experience-head">
-                        <div>
-                            <h3>Mentor</h3>
-                            <h4>IEEE Tafila Technical University Student Branch</h4>
-                            <span class="experience-location">Jordan</span>
-                        </div>
-                        <div class="timeline-date">Aug 2022 - Dec 2024</div>
-                    </div>
-                    <ul>
-                        <li>Guided RAS TTU, RAS TTU 2023-2024, and CS TTU committee members in structure, recruitment, role development, and event planning.</li>
-                        <li>Conducted workshops for 30+ committee members on IEEE fundamentals and resources.</li>
-                    </ul>
-                </div>
-
-                <div class="timeline-item volunteer-timeline-item">
-                    <div class="experience-head">
-                        <div>
-                            <h3>Volunteer</h3>
-                            <h4>IEEE YP Jordan AG</h4>
-                            <span class="experience-location">Jordan</span>
-                        </div>
-                        <div class="timeline-date">Jun 2022 - Dec 2023</div>
-                    </div>
-                    <ul>
-                        <li>Organized YP Gathering 2022 for 60+ attendees and Jordan Section Annual Meeting 2023 for 100+ attendees.</li>
-                        <li>Coordinated MENACOMM 2022 conference logistics, helping maintain smooth event operations.</li>
-                        <li>Supported the YP booth at Xpand 2023, engaging with 1,200+ attendees and promoting initiatives and membership.</li>
-                    </ul>
-                </div>
-
-                <div class="timeline-item volunteer-timeline-item">
-                    <div class="experience-head">
-                        <div>
-                            <h3>Secretary</h3>
-                            <h4>IEEE Robotics and Automation Jordan Chapter</h4>
-                            <span class="experience-location">Jordan</span>
-                        </div>
-                        <div class="timeline-date">Jun 2022 - Jul 2023</div>
-                    </div>
-                    <ul>
-                        <li>Coordinated IEEE Day 2021 as an ambassador, engaging over 250 participants.</li>
-                        <li>Coordinated hands-on technical sessions including Arduino and EV3 robotics courses.</li>
-                        <li>Managed technical sessions, workshops, and meetings for 80+ members.</li>
-                    </ul>
-                </div>
-
-                <div class="timeline-item volunteer-timeline-item">
-                    <div class="experience-head">
-                        <div>
-                            <h3>Secretary</h3>
-                            <h4>IEEE TTU SB & IEEE RAS TTU</h4>
-                            <span class="experience-location">Jordan</span>
-                        </div>
-                        <div class="timeline-date">Aug 2021 - Dec 2022</div>
-                    </div>
-                    <ul>
-                        <li>Coordinated the Drones Workshop, managing logistics and execution for participants.</li>
-                        <li>Represented the chapter at AHU-ATE, engaging attendees at the chapter booth.</li>
-                    </ul>
-                </div>
-
-                <div class="timeline-item volunteer-timeline-item">
-                    <div class="experience-head">
-                        <div>
-                            <h3>Member</h3>
-                            <h4>IEEE Tafila Technical University Student Branch</h4>
-                            <span class="experience-location">Jordan</span>
-                        </div>
-                        <div class="timeline-date">Feb 2021 - Now</div>
-                    </div>
-                    <ul>
-                        <li>Coordinated RAS & WIE Opening Ceremony 2021 and DeCAIR TTU 2022, engaging 250+ participants.</li>
-                        <li>Led IEEE TTU Gathering 2022 organization for 200+ attendees.</li>
-                        <li>Contributed to 6+ events as an ambassador, promoting IEEE initiatives to 500+ attendees.</li>
-                    </ul>
-                </div>
-            </div>
-
-            <button class="volunteer-toggle" id="volunteerToggle" type="button" aria-expanded="false" aria-controls="volunteerExtra">
-                Show more volunteering
-                <span aria-hidden="true">-&gt;</span>
-            </button>
-        </div>
+    <section class="contact" id="contact">
+        <h2 class="title">Contact</h2>
+        <div id="contactBody"></div>
     </section>
+</main>
 
-    <!-- CONTACT -->
-    <section id="contact">
-        <h2 class="section-title">Get In Touch</h2>
-        <p class="contact-intro">Have a question or want to work together? Reach out directly. You can copy contact details instantly.</p>
-        <div class="contact-layout">
-            <div class="contact-panel">
-                <button type="button" class="contact-row contact-copy-row" data-copy="odai.ayyad.work@gmail.com">
-                    <div class="method-icon">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M0 3v18h24v-18h-24zm6.623 7.929l-4.623 5.712v-9.458l4.623 3.746zm-4.141-5.929h19.035l-9.517 7.713-9.518-7.713zm5.694 7.188l3.824 3.099 3.83-3.104 5.612 6.817h-18.779l5.513-6.812zm9.208-1.264l4.616-3.741v9.348l-4.616-5.607z"></path>
-                        </svg>
-                    </div>
-                    <div class="method-details">
-                        <div class="method-label">Email</div>
-                        <div class="method-value">odai.ayyad.work@gmail.com</div>
-                    </div>
-                </button>
-
-                <button type="button" class="contact-row contact-copy-row" data-copy="+962782923077">
-                    <div class="method-icon">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M20 22.621l-3.521-6.795c-.008.004-1.974.97-2.064 1.011-2.24 1.086-6.799-7.82-4.609-8.994l2.083-1.026-3.493-6.817-2.106 1.039c-7.202 3.755 4.233 25.982 11.6 22.615.121-.055 2.102-1.029 2.11-1.033z"></path>
-                        </svg>
-                    </div>
-                    <div class="method-details">
-                        <div class="method-label">Phone</div>
-                        <div class="method-value">+962 782 923 077</div>
-                    </div>
-                </button>
-
-                <a href="https://linkedin.com/in/odai-ayyad" target="_blank" rel="noopener" class="contact-row contact-link-row">
-                    <div class="method-icon">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"></path>
-                        </svg>
-                    </div>
-                    <div class="method-details">
-                        <div class="method-label">LinkedIn</div>
-                        <div class="method-value">linkedin.com/in/odai-ayyad</div>
-                    </div>
-                </a>
-
-                <a href="https://github.com/odaiayyad" target="_blank" rel="noopener" class="contact-row contact-link-row">
-                    <div class="method-icon">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"></path>
-                        </svg>
-                    </div>
-                    <div class="method-details">
-                        <div class="method-label">GitHub</div>
-                        <div class="method-value">github.com/odaiayyad</div>
-                    </div>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer>
-        <div class="footer-content">
-            <a href="#home" class="footer-logo">ODAI AYYAD</a>
-            <p>Quality Assurance Officer and AI &amp; Data Science graduate building reliable, tested software.</p>
-            <div class="footer-links">
-                <a href="#about">About</a>
-                <a href="#projects">Projects</a>
-                <a href="#experience">Experience</a>
-                <a href="#volunteering">Volunteering</a>
-                <a href="#contact">Contact</a>
-            </div>
-            <p class="footer-meta">&copy; 2026 Odai Ayyad. Amman, Jordan.</p>
-        </div>
-    </footer>
-
-    <!-- SCROLL TO TOP BUTTON -->
-    <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">&uarr;</button>
-    <div class="copy-toast" id="copyToast">Copied</div>
-    <!-- JAVASCRIPT -->
-    <script src="js/main.js"></script>
-
+<script src="js/shared.js"></script>
+<script src="js/hero.js"></script>
+<script src="js/skills.js"></script>
+<script src="js/projects-data.js"></script>
+<script src="js/projects.js"></script>
+<script src="js/experience.js"></script>
+<script src="js/education.js"></script>
+<script src="js/volunteering.js"></script>
+<script src="js/contact.js"></script>
+<script src="js/background.js"></script>
+<script src="js/to-top.js"></script>
+<script src="js/name-labels.js"></script>
+<script src="js/main.js"></script>
 </body>
 </html>

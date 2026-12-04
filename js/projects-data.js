@@ -1,0 +1,85 @@
+'use strict';
+/* Project content shared by the Projects section and the project detail page.
+   Featured projects follow the resume; descriptions of the others come from the live site.
+   Add `demo: 'https://…'` to a project to show a Live demo button. */
+const Projects = (() => {
+    const PHOTO = (n) => `assets/projects/photos/${n}.jpg`;
+    const REPO = (n) => `https://github.com/OdaiAyyad/${n}`;
+
+    const FEATURED = [
+        {
+            id: 'qa-agents-platform', name: 'AI-Assisted QA Agents Platform', short: 'QA Agents Platform', kind: 'Internal tool · JO Academy',
+            result: 'Test design to bug drafting', note: 'AI-assisted QA work',
+            what: 'An internal AI-assisted workspace that supports QA work, from test design to bug drafting.',
+            tools: [['claude', 'Claude Code'], ['nodejs', 'Node.js'], ['playwright', 'Playwright'], ['jest', 'Jest']],
+            internal: true
+        },
+        {
+            id: 'driver-monitoring', name: 'Driver Monitoring & Traffic Sign Detection', short: 'Driver Monitoring', kind: 'Computer vision',
+            result: '94.7% mAP50', note: '89.2% mAP50-95 · top 7 of 125 interns',
+            what: 'YOLOv11 models trained on 14,800+ images across two datasets, with text-to-speech alerts for real-time use.',
+            tools: [['ultralytics', 'YOLOv11'], ['opencv', 'OpenCV'], ['python', 'Python']],
+            link: REPO('YOLOv11-Powered-Real-Time-Driver-Monitoring-and-Traffic-Sign-Detection-System'),
+            metrics: [['mAP50', 94.7], ['mAP50-95', 89.2]], facts: [['14,800+', 'training images'], ['2', 'datasets'], ['Top 7', 'of 125 interns']]
+        },
+        {
+            id: 'youtube-ai-agent', name: 'YouTube AI Agent', short: 'YouTube AI Agent', kind: 'Agentic AI',
+            result: 'Multi-tool agent', note: 'with conversation memory',
+            what: 'Helps with YouTube content strategy: titles, descriptions, thumbnails, posting schedules and analytics questions.',
+            tools: [['langchain', 'LangChain'], ['langgraph', 'LangGraph'], ['openai', 'OpenAI API'], ['python', 'Python']],
+            link: REPO('YouTube-AI-Agent')
+        },
+        {
+            id: 'jira-daily-summary', name: 'n8n Jira Daily Summary', short: 'Jira Daily Summary', kind: 'Workflow automation',
+            result: 'A report every day', note: 'sent by email, no manual work',
+            what: 'A local workflow that emails a daily summary of tickets tested and bugs opened, built for timesheet reporting.',
+            tools: [['n8n', 'n8n'], ['jira', 'Jira'], ['docker', 'Docker'], ['gmail', 'Gmail']],
+            link: REPO('n8n-JIRA-Daily-Summary')
+        }
+    ];
+
+    const more = (id, name, kind, line, what, tools, repo) => ({ id, name, kind, line, what, tools, link: REPO(repo) });
+    const PY = ['python', 'Python'], NB = ['jupyter', 'Notebook'];
+    const MORE = [
+        more('qa-routing-chatbot', 'QA Routing RAG Chatbot', 'Generative AI', 'Answers from a knowledge base and escalates what it cannot answer.',
+            'Streamlit chatbot that retrieves answers from a CSV knowledge base with FAISS and MiniLM embeddings, uses a Groq-hosted LLM to classify and answer questions, and logs unanswered ones as escalations to the QA team.',
+            [['rag', 'RAG'], ['vectordb', 'FAISS'], ['groq', 'Groq'], ['streamlit', 'Streamlit']], 'Bitrix24-RAG-LLM-Chatbot'),
+        more('rag-exam-generator', 'Exam Generator Based on RAG', 'Generative AI', 'Creates exam-style questions from source material.',
+            'Notebook project exploring Retrieval-Augmented Generation for creating exam-style questions from source material, focused on practical LLM-assisted education workflows.',
+            [['rag', 'RAG'], ['agents', 'LLM'], PY, NB], 'Exam-Generator-based-on-RAG'),
+        more('chatgpt-chatbot', 'Simple Chatbot over ChatGPT', 'Conversational AI', 'A hands-on experiment with prompt flow and chat.',
+            'A simple ChatGPT-powered chatbot notebook, a hands-on experiment with prompt flow, chat interactions and practical LLM application structure.',
+            [['openai', 'ChatGPT'], ['agents', 'LLM'], PY, NB], 'Simple-Chatbot-over-ChatGPT'),
+        more('traffic-sign-detection', 'YOLOv8 Traffic Sign Detection', 'Computer vision', 'Real-time sign detection trained on a custom annotated dataset.',
+            'A YOLOv8 real-time detection model for traffic signs, using a custom annotated dataset, webcam testing, augmentation and performance tuning for fast inference.',
+            [['ultralytics', 'YOLOv8'], ['vision', 'Computer vision'], PY], 'YOLOv8-Real-Time-Traffic-Signs-Detection-Project'),
+        more('nlp-to-sql', 'NLP to SQL', 'Natural language processing', 'Turns natural language questions into SQL-style queries.',
+            'A notebook-based NLP experiment for translating natural language questions into SQL-style queries, connecting language understanding with structured data access.',
+            [['nlp', 'NLP'], ['sql', 'SQL'], PY, NB], 'NLP-to-SQL'),
+        more('books-recommendation', 'Books Recommendation System', 'Machine learning', 'Suggests books from user and item patterns.',
+            'A recommendation-system notebook for suggesting books based on user or item patterns, practicing data preprocessing, similarity logic and recommendation workflows.',
+            [['recommend', 'Recommenders'], ['ml', 'ML'], PY, NB], 'Books-Recommendation-System'),
+        more('youtube-video-summary', 'YouTube Video Summary', 'AI productivity', 'Turns long videos into short notes.',
+            'Notebook project for summarizing YouTube video content, turning long-form video material into concise notes and useful extracted information.',
+            [['summary', 'Summarization'], ['nlp', 'NLP'], PY, NB], 'YouTube-Video-Summary'),
+        more('postman-e2e-api', 'Courses API E2E Testing', 'API testing', 'Postman collection that tests a Courses API from login to delete.',
+            'Postman collection that tests a Courses API end to end: login, create, read, edit, delete, then confirms the deleted course is gone. Runs locally against json-server, with a Newman HTML report.',
+            [['postman', 'Postman'], ['json', 'json-server'], ['restapi', 'REST API']], 'Postman-Practicing')
+    ];
+
+    const ALL = [...FEATURED, ...MORE];
+    ALL.forEach((p) => { p.photo = PHOTO(p.id); });
+
+    const page = (p) => `project.html?p=${p.id}`;
+    const external = (href, label) => `<a class="p-btn" href="${href}" target="_blank" rel="noopener">${label}</a>`;
+    const off = (label) => `<span class="p-btn off" aria-disabled="true">${label}</span>`;
+    /* GitHub and live demo buttons. The internal platform gets no demo. */
+    const links = (p) => {
+        const github = p.link ? external(p.link, `${logo('github')}GitHub`) : off(`${logo('github')}Not public yet`);
+        const demo = p.demo ? external(p.demo, '▶ Live demo') : '';
+        return github + demo;
+    };
+    const tools = (p) => `<ul class="p-tools">${p.tools.map(([id, name]) => `<li>${logo(id)}${name}</li>`).join('')}</ul>`;
+
+    return { FEATURED, MORE, ALL, page, links, tools };
+})();
