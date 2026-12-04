@@ -25,6 +25,7 @@ js/
 assets/
   Odai_Ayyad_Resume.pdf
   favicon.svg
+  certificates/       Certificate files linked from Education
   icons/tech/         Technology and skill icons (see CREDITS.md)
   projects/photos/    Project card images
 ```
@@ -36,7 +37,7 @@ Open `index.html` in a browser.
 ## Common edits
 
 - **Projects:** edit `js/projects-data.js`. Add `link` for GitHub and `demo` for a live demo button.
-- **Certificates:** set `cert` for a course in `js/education.js`.
+- **Certificates:** put the file in `assets/certificates/` and add `[button text, link]` to `certs` in `js/education.js`.
 - **Other sections:** edit the matching file in `js/`. Icons are the SVG files in `assets/icons/tech/`.
 - **Resume:** replace `assets/Odai_Ayyad_Resume.pdf`.
 - **Colours:** change the variables at the top of `css/styles.css`; the canvas colours are at the top of `js/hero.js`.

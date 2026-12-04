@@ -1,29 +1,42 @@
 'use strict';
 /* Education: degree, then programs, then courses, then learning in progress. Core and course names come from the resume.
-   Set `cert` to a link to show a Certificate button on that course. */
+   Each `certs` entry is [button text, link]; an empty list shows no button. */
 (() => {
     const DEGREE = { title: 'B.Sc. in Artificial Intelligence and Data Science', place: 'Tafila Technical University · Jordan', dates: 'Oct 2020 - Oct 2024' };
+    const FILE = (name) => `assets/certificates/${name}.pdf`;
     const PROGRAMS = [
         { title: 'AI/ML Program', place: 'Samsung Innovation Campus · Remote', dates: 'Aug 2025 - Oct 2025' },
-        { title: 'Professional Development for Tech Roles', place: 'Correlation One · Remote', dates: 'Oct 2024 - Jan 2025', note: '100+ hours · Top 20% Honors' }
+        { title: 'Professional Development for Tech Roles', place: 'Correlation One · Remote', dates: 'Oct 2024 - Jan 2025', note: '100+ hours · Top 20% Honors', certs: [['Certificate', FILE('correlation-one-professional-development')]] }
     ];
     const COURSES = [
-        ['Unihance', 'AI Agents &amp; Transformers'], ['Unihance', 'Machine &amp; Deep Learning'], ['Unihance', 'LLMs &amp; GPT'], ['Unihance', 'Statistics &amp; Data Modeling'],
-        ['edX', 'Python for Data Science'], ['Qafza', 'Power BI']
-    ].map(([by, title]) => ({ by, title, cert: null }));
+        { by: 'Unihance', title: 'AI Agents &amp; Transformers' },
+        { by: 'Unihance', title: 'Machine &amp; Deep Learning', certs: [['ML Part 1', FILE('unihance-machine-learning-1')], ['ML Part 2', FILE('unihance-machine-learning-2')]] },
+        { by: 'Unihance', title: 'LLMs &amp; GPT' },
+        { by: 'Unihance', title: 'Statistics &amp; Data Modeling', certs: [['Statistics', FILE('unihance-statistics')], ['Modeling', FILE('unihance-modelling')]] },
+        { by: 'IBM · edX', title: 'Python Basics for Data Science', certs: [['Verify', 'https://courses.edx.org/certificates/259f3e05c6454cb0bb258d0568c24201']] },
+        { by: 'Qafza', title: 'Power BI' }
+    ];
+    const PATH = {
+        by: 'Unihance learning path · Dec 2024', title: 'Artificial Intelligence, from zero to professional',
+        certs: [['Path certificate', FILE('unihance-ai-learning-path')], ['Introduction to AI', FILE('unihance-introduction-to-ai')], ['Python for Data Science 1', FILE('unihance-python-for-data-science-1')], ['Python for Data Science 2', FILE('unihance-python-for-data-science-2')]]
+    };
     /* current = the course being studied now; every course before it is finished. */
-    const ROADMAP = { title: 'Programming Advices roadmap', by: 'Certificate for each finished course', current: 5, total: 25 };
+    const ROADMAP = {
+        title: 'Programming Advices roadmap', by: 'Certificate for each finished course', current: 5, total: 25,
+        certs: [['02 · Algorithms L1', FILE('programming-advices-02-algorithms-level-1')], ['03 · C++ L1', FILE('programming-advices-03-cpp-level-1')], ['04 · Algorithms L1 Solutions', FILE('programming-advices-04-algorithms-level-1-solutions')]]
+    };
 
     const ICONS = {
         degree: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 3 9 3 12 0v-5M22 9v6"/>',
         training: '<circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/>'
     };
     const icon = (n) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`;
-    const cert = (c) => (c.cert ? `<a class="p-btn" href="${c.cert}" target="_blank" rel="noopener">Certificate ↗</a>` : '');
+    const certs = (c) => (c.certs ? `<div class="e-certs">${c.certs.map(([label, href]) => `<a class="p-btn" href="${href}" target="_blank" rel="noopener" aria-label="${label}: certificate for ${c.title}">${label} ↗</a>`).join('')}</div>` : '');
+    const course = (c, cls = '') => `<article class="${cls}"><small>${c.by}</small><b>${c.title}</b>${certs(c)}</article>`;
     const title = (text) => `<h4 class="e-title">${text}</h4>`;
     const head = (e, kind, name) => `${icon(name)}<small>${kind}</small><h3>${e.title}</h3><p>${e.place}</p>`;
     const dates = (e) => `<span class="x-dates mono">${e.dates}</span>`;
-    const program = (e) => `<article class="e-core">${head(e, 'Program', 'training')}${dates(e)}${e.note ? `<b class="e-badge">${e.note}</b>` : ''}</article>`;
+    const program = (e) => `<article class="e-core">${head(e, 'Program', 'training')}${dates(e)}${e.note ? `<b class="e-badge">${e.note}</b>` : ''}${certs(e)}</article>`;
 
     /* Degree: AI and Data Science feeding a small network that ends at the degree. */
     const network = () => {
@@ -35,11 +48,11 @@
     const degree = () => `<article class="e-core degree anim with-net"><div>${head(DEGREE, 'Degree', 'degree')}${dates(DEGREE)}</div>${network()}</article>`;
 
     const dot = (i) => (i < ROADMAP.current - 1 ? 'done' : i === ROADMAP.current - 1 ? 'now' : '');
-    const roadmap = () => `<div class="e-road"><header><div><b>${ROADMAP.title}</b><span>${ROADMAP.by}</span></div><i>In progress</i></header><div class="e-dots" role="img" aria-label="On course ${ROADMAP.current} of more than ${ROADMAP.total}">${Array.from({ length: ROADMAP.total }, (_, i) => `<u class="${dot(i)}"></u>`).join('')}</div><p><b>${ROADMAP.current - 1}</b> finished · course <b>${ROADMAP.current}</b> in progress · ${ROADMAP.total}+ in the roadmap</p></div>`;
+    const roadmap = () => `<div class="e-road"><header><div><b>${ROADMAP.title}</b><span>${ROADMAP.by}</span></div><i>In progress</i></header><div class="e-dots" role="img" aria-label="On course ${ROADMAP.current} of more than ${ROADMAP.total}">${Array.from({ length: ROADMAP.total }, (_, i) => `<u class="${dot(i)}"></u>`).join('')}</div><p><b>${ROADMAP.current - 1}</b> finished · course <b>${ROADMAP.current}</b> in progress · ${ROADMAP.total}+ in the roadmap</p>${certs(ROADMAP)}</div>`;
 
     const body = document.querySelector('#educationBody');
     const seen = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('play'); seen.unobserve(e.target); } }), { threshold: .5 });
 
-    body.innerHTML = `<div class="e-banner">${degree()}${PROGRAMS.map(program).join('')}</div>${title(`Courses &amp; certificates <span>${COURSES.length}</span>`)}<div class="e-tiles">${COURSES.map((c) => `<article><small>${c.by}</small><b>${c.title}</b>${cert(c)}</article>`).join('')}</div>${title('Learning in progress')}${roadmap()}`;
+    body.innerHTML = `<div class="e-banner">${degree()}${PROGRAMS.map(program).join('')}</div>${title('Courses &amp; certificates')}<div class="e-tiles">${COURSES.map((c) => course(c)).join('')}${course(PATH, 'wide')}</div>${title('Learning in progress')}${roadmap()}`;
     body.querySelectorAll('.anim').forEach((el) => seen.observe(el));
 })();
