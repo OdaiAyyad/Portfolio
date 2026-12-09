@@ -1,8 +1,8 @@
 'use strict';
 /* Light / dark theme. Loaded in <head> so the page never flashes the wrong colours.
-   Default is Auto (follows the device); the round button top right saves the visitor's own choice. */
+   Default is Auto (follows the device). The button top right saves the visitor's own choice; switching back to the device's theme clears it, so the site is Auto again. */
 (() => {
-    const KEY = 'theme', root = document.documentElement, media = matchMedia('(prefers-color-scheme: light)');
+    const KEY = 'oa-theme', root = document.documentElement, media = matchMedia('(prefers-color-scheme: light)');
     const saved = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
     const current = () => { const s = saved(); return s === 'light' || s === 'dark' ? s : (media.matches ? 'light' : 'dark'); };
     const SUN = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></svg>';
@@ -28,7 +28,8 @@
         document.body.insertAdjacentHTML('beforeend', '<button type="button" class="theme-switch"></button>');
         apply(false);
         document.querySelector('.theme-switch').addEventListener('click', () => {
-            try { localStorage.setItem(KEY, current() === 'dark' ? 'light' : 'dark'); } catch { /* private mode: still switches */ }
+            try { const next = current() === 'dark' ? 'light' : 'dark', device = media.matches ? 'light' : 'dark';
+                if (next === device) localStorage.removeItem(KEY); else localStorage.setItem(KEY, next); } catch { /* private mode: still switches */ }
             apply(true);
         });
     });

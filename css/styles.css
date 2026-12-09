@@ -108,8 +108,8 @@ html[data-theme="light"] img[src$="/github.svg"], html[data-theme="light"] img[s
 /* soft fade while switching */
 html.fading *, html.fading *::before, html.fading *::after { transition: background-color .3s, color .3s, border-color .3s, fill .3s, stroke .3s !important; }
 
-/* ---------- light / dark switch: round button, top right ---------- */
-.theme-switch { position: fixed; top: 16px; right: 18px; z-index: 45; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--line); background: rgba(var(--bg-rgb), .7); color: var(--cyan); transition: background .2s, color .2s, border-color .2s; }
+/* ---------- light / dark switch: rounded-square button (like the hero icons), top right ---------- */
+.theme-switch { position: fixed; top: 16px; right: 18px; z-index: 45; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; border: 1px solid var(--line); background: rgba(var(--bg-rgb), .7); color: var(--cyan); transition: background .2s, color .2s, border-color .2s; }
 .theme-switch svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .theme-switch:hover, .theme-switch:active { background: var(--grad); color: var(--on-accent); border-color: transparent; }
 .theme-switch:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
