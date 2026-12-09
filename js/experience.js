@@ -46,8 +46,13 @@
     const stats = (r) => (r.stats.length ? `<ul class="x-stats">${r.stats.map(([n, t]) => `<li><b>${n}</b>${t}</li>`).join('')}</ul>` : '');
     const points = (r) => `<ul class="x-points">${r.points.map((p) => `<li>${p}</li>`).join('')}</ul>`;
     const chip = ([id, name]) => `<li>${id ? logo(id) : ''}${name}</li>`;
-    const skills = (r) => `<div class="x-skills">${r.skills.map(([group, list]) => `<div><span>${group}</span><ul class="p-tools">${list.map(chip).join('')}</ul></div>`).join('')}</div>`;
+    const skills = (r) => `<button type="button" class="x-toggle" aria-expanded="false">Skills used (${r.skills.reduce((n, [, list]) => n + list.length, 0)}) <b>▾</b></button><div class="x-skills">${r.skills.map(([group, list]) => `<div><span>${group}</span><ul class="p-tools">${list.map(chip).join('')}</ul></div>`).join('')}</div>`;
     const role = (r) => `<article><i class="x-mark">${logo(r.mark)}</i><header><h3>${r.role}</h3><span class="x-dates mono">${r.dates}</span></header><p class="x-place">${r.place}</p>${stats(r)}${points(r)}${skills(r)}</article>`;
 
     document.querySelector('#experienceBody').innerHTML = `<div class="x-trail">${ROLES.map(role).join('')}</div>`;
+    /* on phones the skills sit behind a button (CSS hides the button on computers) */
+    document.querySelector('#experienceBody').addEventListener('click', (ev) => {
+        const b = ev.target.closest('.x-toggle');
+        if (b) b.setAttribute('aria-expanded', b.nextElementSibling.classList.toggle('open'));
+    });
 })();
