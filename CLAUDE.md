@@ -11,6 +11,19 @@ Owner: Odai Ayyad. Static site on GitHub Pages (`main` is live). Plain HTML/CSS/
 - Never publish documents that show a national ID number uncovered (e.g. the degree photo).
 - Do not ask for data before the data phase. Never guess missing dates; ask.
 
+## Metrics are the star (every project)
+- For every project, measure and document real numbers (accuracy, speed, size, test counts, hardware) and use them in the resume, portfolio and GitHub README. Only real, reproducible numbers; never estimate. State the hardware next to any speed number and never compare speeds across different machines.
+- Keep a `VERIFICATION.md`-style log per project: what was run, exact versions, results, honest limits (e.g. data leakage). Credit teammates accurately.
+- Any new achievement or metric gets written down at the moment it is measured.
+- Dev hygiene: one conda env per project from `requirements.txt` (conda-forge channel, Miniconda at `C:\Users\3oday\miniconda3`), no system CUDA install (pip torch bundles it; only the NVIDIA driver is needed), delete envs of finished projects, occasionally run `pip cache purge` and `conda clean -a -y`. Remind Odai of this cleanup from time to time. Docker would replace the env for sharing/demos; it does not depend on it.
+
+## Project record: YOLO11 driver monitoring + traffic signs (team project with Anas Kasasbeh)
+- Odai trained TSD (YOLO11m, 15 classes); Anas trained DMS (YOLO11l, 5 classes) and built the alert app. Source: https://github.com/anaskasasbeh/yolo11-driver-monitoring-traffic-signs (models in its Releases).
+- Local copy: `C:\Users\3oday\Downloads\yolo11-project-for-odai\yolo11-project-for-odai\yolo11-driver-monitoring-traffic-signs`; env `yolo11` (Python 3.11, torch 2.14.1+cu126). Datasets on `E:\Graduation Project\{TSD\Data-TSD,DMS\Data-DMS}`, copied to the project's `data/tsd` and `data/dms`.
+- Re-run on 2026-12-09 (GTX 1650 4 GB): TSD test P .935 / R .931 / mAP50 .961 / mAP50-95 .822; DMS P .914 / R .853 / mAP50 .909 / mAP50-95 .676 (matches the README). Live TSD pipeline on a road video: 8.6 FPS end-to-end, 89.4 ms model time per frame. Full log: `my-verification/VERIFICATION.md` in that project folder.
+- Honest limits to state: TSD test score is optimistic (GTSRB track leakage: 128 of 136 test tracks also in train); Red Light is the weakest TSD class (recall .681); Cigarette and Closed Eye recall about .74. Local dataset counts differ slightly from the README.
+- Portfolio plan: project page in our identity (not a copy of Anas's site), metrics first, real frames/GIF as the "demo" (GitHub Pages is static), optional Dockerfile for tests/evaluation. Show Odai every image first (no women).
+
 ## Positioning and content
 - AI person first, QA included. The AI resume (`assets/Odai_Ayyad_Resume.pdf`) is the source of truth for content and section order. Do not add "Fine Tuning" or "AI Recommendation Engine" (older resume).
 - Odai is NOT presenting as a developer; no GitHub activity/contributions block.
@@ -25,14 +38,15 @@ Owner: Odai Ayyad. Static site on GitHub Pages (`main` is live). Plain HTML/CSS/
 - Keep it simple and calm; motion only in a few places. Hide the page scrollbar. "Download Resume" capitalised.
 - Hero: side by side, neural sphere (tools on the surface, calm rotation .22 rad/s, tap-a-neuron ripple), name forming from dots on ONE line, title "AI & Data Science Graduate | Quality Assurance Officer", typed slogan "I build AI, then test it until I trust it.", two hero buttons, rounded-square social icons (email copies).
 - Background: current network below the hero; no lines between sections.
-- Colours: electric violet. Titles: Orbitron, numbered section titles. Name hover: floating labels. Tab icon: "OA" letters.
+- Colours: electric violet. Titles: Chakra Petch, numbered section titles. Name hover: floating labels. Tab icon: "OA" letters.
 - Sections: About = highlighted summary only; Skills = "Skills file" (languages inside); Projects = case tabs with their own detail page (boxed GitHub + live demo buttons); Experience = open timeline; Education as above; Volunteering = role climb stairs, rise only; Contact = compact copy cards with boxed Copy/Open buttons (no languages, no resume button).
+- Theme round (final, 9 Dec 2026): Electric Violet in dark and light (`:root[data-theme="light"]` block in `css/styles.css`), mode Auto (follows the device; the button saves the visitor's choice in localStorage `theme`, script `js/theme.js` loaded in `<head>`), switch = round button top right (left of the button on `project.html`). Font pair Chakra Petch + Inter (`--name-k` scales the name because Chakra Petch is narrower than Orbitron). Car/film/game colour families rejected (kept in `design-lab/history/palettes/`).
 - Navigation: floating dock (`js/dock.js`) on desktop above 900px, names on hover only, no grow effect. Phones still use the top bar (phone navigation is a later phase). `project.html` keeps its top bar.
 
 ## Visual identity (source of truth: CSS variables at the top of `css/styles.css`)
 - Theme: dark "neural network" look, electric violet + cyan on a deep violet-black background. Calm, readable, minimal effects.
 - Palette: `--bg #0b0718`, `--card #170f33`, `--card-deep #110b27`, `--node #1b123b`, `--cyan #22d3ee`, `--violet #a855f7`, `--text #f1f5f9`, `--sub #cbd5e1`, `--muted #94a3b8`; borders `--line` cyan @ .24 alpha, `--line2` violet @ .30 alpha. Cyan = main accent (slogan, highlights); violet = secondary.
-- Fonts (Google Fonts, linked in `index.html`): Orbitron 700/900 for name, headings and logo (`--display`); Inter 300-800 for body; JetBrains Mono for mono/code bits.
+- Fonts (Google Fonts, linked in `index.html`): Chakra Petch 500-700 for name, headings and logo (`--display`; replaced Orbitron); Inter 300-800 for body; JetBrains Mono for mono/code bits.
 - Motifs: neurons/dots and links (sphere, name forming from dots, network background below hero, floating-label name hover, dock), rounded-square tiles/icons (tool tiles 40px, radius 12px; 28px on phones), boxed outlined buttons that fill on hover/press, outlined back-to-top button bottom right.
 - Solid means ONE flat colour: no corner glows or auras. Backgrounds stay quiet; no blurry halos.
 - Responsive: dock above 900px, top bar (58-64px) below; title/name wraps to two lines on phones.
@@ -40,7 +54,7 @@ Owner: Odai Ayyad. Static site on GitHub Pages (`main` is live). Plain HTML/CSS/
 
 ## Structure
 - `index.html`, `project.html`, `css/styles.css`, `js/*.js` (one file per section), `assets/`.
-- `design-lab/` is a local-only style reference (excluded via `.git/info/exclude`); read its `README.md` before proposing styles. It is NOT in git, so it will not exist on another device unless copied (it syncs only if OneDrive does).
+- `design-lab/` is a local-only style reference (excluded via `.git/info/exclude`); read its `README.md` before proposing styles. Layout: `theme-lab.*` (current round), `history/` (old drafts, trials, palettes), `inbox/` (data). It is NOT in git, so it will not exist on another device unless copied (it syncs only if OneDrive does).
 
 ## Phases
 1. Behaviour and animation: done. 2. Colours/fonts: done. 3. Data phase (certificates, course names, volunteering dates, QA numbers, QA platform GitHub link): in progress. 4. Project detail pages and live demos (Odai builds demos; GitHub Pages is static, demos with secrets need a back end).

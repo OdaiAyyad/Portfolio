@@ -11,7 +11,7 @@ const INTRO = 1600;
 const SECTIONS = ['About', 'Skills', 'Projects', 'Experience', 'Education', 'Volunteering', 'Contact'];
 
 /* Real tools from the resume, most AI-related first (phones show the first 16). */
-const BLUE = '#22d3ee', PURPLE = '#a855f7', SKY = '#c4b5fd', PINK = '#f472b6';
+const BLUE = 'var(--cyan)', PURPLE = 'var(--violet)', SKY = 'var(--sky)', PINK = 'var(--pink)';
 const TOOLS = [
     ['python', 'Python', SKY], ['openai', 'OpenAI API', BLUE], ['langchain', 'LangChain', BLUE], ['langgraph', 'LangGraph', BLUE],
     ['claude', 'Claude Code', BLUE], ['tensorflow', 'TensorFlow', PURPLE], ['opencv', 'OpenCV', PURPLE], ['ultralytics', 'YOLOv11', PURPLE],
@@ -146,17 +146,19 @@ function playIntro() {
     formName();
 }
 
-const sprite = (() => {
+const makeSprite = () => {
     const c = document.createElement('canvas');
     c.width = c.height = 64;
     const g = c.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
-    r.addColorStop(0, 'rgba(255,255,255,1)');
-    r.addColorStop(.2, 'rgba(165,243,252,.8)');
-    r.addColorStop(1, 'rgba(96,165,250,0)');
+    r.addColorStop(0, `rgba(${NET['glow-core']},1)`);
+    r.addColorStop(.2, `rgba(${NET['glow-mid']},.8)`);
+    r.addColorStop(1, `rgba(${NET['glow-edge']},0)`);
     g.fillStyle = r;
     g.fillRect(0, 0, 64, 64);
     return c;
-})();
+};
+let sprite = makeSprite();
+document.addEventListener('themechange', () => { sprite = makeSprite(); });
 
 function render(now, dt) {
     if (!size) return;
@@ -186,7 +188,7 @@ function render(now, dt) {
     ctx.lineWidth = 1;
     for (const [i, j] of edges) {
         const a = shown[i], b = shown[j], z = (a.z + b.z) / 2, hot = Math.max(a.flash, b.flash);
-        ctx.strokeStyle = hot ? `rgba(165,243,252,${hot * .85})` : `rgba(110,140,246,${(.08 + (z + 1) * .16) * wired})`;
+        ctx.strokeStyle = hot ? `rgba(${NET['net-hot']},${hot * .85})` : `rgba(${NET['net-edge']},${(.08 + (z + 1) * .16) * wired})`;
         ctx.beginPath();
         ctx.moveTo(a.x, a.y);
         ctx.lineTo(b.x, b.y);
@@ -200,18 +202,18 @@ function render(now, dt) {
             if (s.t >= 1) { signals[i] = { ...newSignal(s.to), t: 0 }; return; }
             const a = shown[s.from], b = shown[s.to], depth = (a.z + b.z + 2) / 4;
             const x = a.x + (b.x - a.x) * s.t, y = a.y + (b.y - a.y) * s.t, tail = Math.max(0, s.t - .35);
-            ctx.strokeStyle = `rgba(186,230,253,${.2 + depth * .6})`;
+            ctx.strokeStyle = `rgba(${NET['net-sig']},${.2 + depth * .6})`;
             ctx.beginPath();
             ctx.moveTo(a.x + (b.x - a.x) * tail, a.y + (b.y - a.y) * tail);
             ctx.lineTo(x, y);
             ctx.stroke();
-            ctx.fillStyle = `rgba(240,249,255,${.35 + depth * .65})`;
+            ctx.fillStyle = `rgba(${NET['net-sigdot']},${.35 + depth * .65})`;
             ctx.fillRect(x - 1.5 * k, y - 1.5 * k, 3 * k, 3 * k);
         });
     }
 
     shown.forEach((q, i) => {
-        ctx.fillStyle = `rgba(${nodes[i].violet ? '168,85,247' : '34,211,238'},${.35 + (q.z + 1) * .32})`;
+        ctx.fillStyle = `rgba(${nodes[i].violet ? NET['violet-rgb'] : NET['cyan-rgb']},${.35 + (q.z + 1) * .32})`;
         ctx.beginPath();
         ctx.arc(q.x, q.y, (1.8 + (q.z + 1) + q.flash * 2.5) * k, 0, TAU);
         ctx.fill();
@@ -297,14 +299,14 @@ function formName() {
     nameBox.classList.remove('forming');
     if (still) return;
     nameBox.classList.add('forming');
-    document.fonts.load('900 90px Orbitron').finally(() => {
+    document.fonts.load('700 90px "Chakra Petch"').finally(() => {
         if (run !== nameRun) return;
         const h1 = $('h1', nameBox), cv = $('#dots'), g = cv.getContext('2d');
         const w = h1.offsetWidth + 40, h = h1.offsetHeight + 40;
         const style = getComputedStyle(h1);
         cv.width = w;
         cv.height = h;
-        g.font = `900 ${style.fontSize} Orbitron, sans-serif`;
+        g.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
         g.letterSpacing = style.letterSpacing;
         g.textBaseline = 'middle';
         const lh = parseFloat(style.lineHeight);
@@ -317,7 +319,7 @@ function formName() {
             const t = clamp((now - t0) / INTRO), m = ease(t);
             g.clearRect(0, 0, w, h);
             for (const [x, y, sx, sy] of points) {
-                g.fillStyle = x < w * .5 ? BLUE : PURPLE;
+                g.fillStyle = x < w * .5 ? NET.cyan : NET.violet;
                 g.fillRect(sx + (x - sx) * m, sy + (y - sy) * m, 2.3, 2.3);
             }
             if (t < 1) requestAnimationFrame(tick);

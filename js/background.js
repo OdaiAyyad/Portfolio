@@ -1,6 +1,6 @@
 'use strict';
 /* Background below the hero: drifting neural network, about 30 frames a second, fewer neurons on phones.
-   Uses `field`, `phone` and `SKY` from hero.js. */
+   Uses `field`, `phone` and `NET` from shared.js. */
 const fx = field.getContext('2d');
 let drifters = [];
 function sizeField() {
@@ -11,8 +11,8 @@ function sizeField() {
 }
 function drawField(dt) {
     fx.clearRect(0, 0, field.width, field.height);
-    fx.fillStyle = SKY;
-    fx.strokeStyle = '#9333ea';
+    fx.fillStyle = NET.sky;
+    fx.strokeStyle = NET['net-link'];
     drifters.forEach((a, i) => {
         a.x = (a.x + a.vx * dt + field.width) % field.width;
         a.y = (a.y + a.vy * dt + field.height) % field.height;
