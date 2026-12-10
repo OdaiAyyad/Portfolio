@@ -70,6 +70,7 @@ Owner: Odai Ayyad. Static site on GitHub Pages (`main` is live). Plain HTML/CSS/
 ## Project record: QA Agents Platform (internal, portfolio text only)
 - Added 2026-12-11: overview, simplified diagram (`assets/projects/qa-agents-platform/demo.svg`), how it works, limits. Follow the "QA Agents Platform" rules in `PLAYBOOK.md`: no product or feature names, ticket ids, URLs or screenshots.
 - No numbers are published yet: they need Odai's confirmation that they are real and allowed to be public.
+
 ## Postman-Practicing is not a project
 - Decided by Odai 2026-12-11: it is course work. Keep the repo as it is (no polishing) and keep it off the portfolio.
 

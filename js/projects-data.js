@@ -114,7 +114,7 @@ const Projects = (() => {
     const off = (label) => `<span class="p-btn off" aria-disabled="true">${label}</span>`;
     /* GitHub and live demo buttons. The internal platform gets no demo. */
     const links = (p) => {
-        const github = p.link ? external(p.link, `${logo('github')}GitHub`) : off(`${logo('github')}Not public yet`);
+        const github = p.link ? external(p.link, `${logo('github')}GitHub`) : off(`${logo('github')}${p.internal ? 'Private code' : 'Not public yet'}`);
         const demo = p.demo ? external(p.demo, '▶ Live demo') : '';
         return github + demo;
     };
