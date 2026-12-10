@@ -10,7 +10,7 @@
 
     const metrics = () => `<section><h2>Results</h2><div class="d-bars">${p.metrics.map(([name, value]) => `<div><span>${name}</span><i><b style="width:${value}%"></b></i><strong>${value}%</strong></div>`).join('')}</div><ul class="d-facts">${p.facts.map(([value, label]) => `<li><b>${value}</b>${label}</li>`).join('')}</ul></section>`;
 
-    const showcase = () => `<section><h2>Demo</h2><figure class="d-fig${p.showcase.wide ? ' wide' : ''}"><img src="${p.showcase.src}" alt="${p.showcase.alt}" loading="lazy"><figcaption>${p.showcase.caption}</figcaption></figure></section>`;
+    const showcase = () => `<section><h2>${p.showcase.title || 'Demo'}</h2><figure class="d-fig${p.showcase.wide ? ' wide' : ''}"><img src="${p.showcase.src}" alt="${p.showcase.alt}" loading="lazy"><figcaption>${p.showcase.caption}</figcaption></figure></section>`;
     const how = () => `<section><h2>How it works</h2><ol class="d-steps">${p.how.map(([title, text]) => `<li><b>${title}</b>${text}</li>`).join('')}</ol></section>`;
     const figures = () => `<section><h2>Evidence</h2><div class="d-figs">${p.figures.map(([src, caption]) => `<figure class="d-fig"><img src="${src}" alt="${caption}" loading="lazy"><figcaption>${caption}</figcaption></figure>`).join('')}</div></section>`;
     const limits = () => `<section><h2>Honest limits</h2><ul class="d-limits">${p.limits.map((text) => `<li>${text}</li>`).join('')}</ul></section>`;

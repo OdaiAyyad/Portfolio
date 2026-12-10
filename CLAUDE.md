@@ -8,6 +8,7 @@ Owner: Odai Ayyad. Static site on GitHub Pages (`main` is live). Plain HTML/CSS/
 - No Claude co-author or "Generated with" line in commits of any repo except this one.
 - **Do not commit or push.** After each edit, give Odai a commit title and the target branch; Odai commits and pushes.
 - Answer point by point, in the order Odai raised them.
+- Whenever any project is enhanced (GitHub or portfolio), add it to `RESUME_UPDATES.md` in the same task. Odai updates the resume later, in another chat, from that file.
 - Verify before declaring done (check the page, phone layout, performance).
 - View every new photo before using it and ask approval before pushing new photos.
 - No images with women anywhere (including art or screen thumbnails). Project images must be real photos related to the project (Pexels is fine).
@@ -66,6 +67,9 @@ Owner: Odai Ayyad. Static site on GitHub Pages (`main` is live). Plain HTML/CSS/
 - Verified 2026-12-11 (i5-10300H, GTX 1650), 1,639 held-out books: same author suggested 65.2% (first version, paid OpenAI: 68.3%; random 1.0%); same category 34.5% (35.8%; random 11.3%). 6,328 books searchable (was 3,000). Misspelled title starts found 200/200.
 - Honest limits: stand-in measures, no human rating; slightly behind the paid model.
 
+## Project record: QA Agents Platform (internal, portfolio text only)
+- Added 2026-12-11: overview, simplified diagram (`assets/projects/qa-agents-platform/demo.svg`), how it works, limits. Follow the "QA Agents Platform" rules in `PLAYBOOK.md`: no product or feature names, ticket ids, URLs or screenshots.
+- No numbers are published yet: they need Odai's confirmation that they are real and allowed to be public.
 ## Postman-Practicing is not a project
 - Decided by Odai 2026-12-11: it is course work. Keep the repo as it is (no polishing) and keep it off the portfolio.
 

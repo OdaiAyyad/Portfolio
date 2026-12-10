@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 590" width="880" height="1180" font-family="Inter, Segoe UI, Arial, sans-serif" text-anchor="middle">
+  <rect width="440" height="590" fill="#0b0718"/>
+
+  <!-- connectors -->
+  <g fill="none" stroke="#22d3ee" stroke-opacity=".55" stroke-width="1.5">
+    <path d="M220 66V92"/>
+    <path d="M220 150V170M82 192V170H358V192M220 170V192"/>
+    <path d="M82 296V316H358V296M220 296V338"/>
+    <path d="M220 396V422"/>
+    <path d="M220 480V506"/>
+  </g>
+  <g fill="#22d3ee">
+    <path d="M215 85l5 7 5-7zM77 185l5 7 5-7zM215 185l5 7 5-7zM353 185l5 7 5-7zM215 331l5 7 5-7zM215 415l5 7 5-7zM215 499l5 7 5-7z"/>
+  </g>
+
+  <!-- me -->
+  <rect x="120" y="18" width="200" height="48" rx="12" fill="#1b123b" stroke="#22d3ee"/>
+  <text x="220" y="48" fill="#f1f5f9" font-size="16" font-weight="700">QA engineer (me)</text>
+
+  <!-- portal -->
+  <rect x="60" y="92" width="320" height="58" rx="12" fill="#170f33" stroke="#a855f7"/>
+  <text x="220" y="117" fill="#f1f5f9" font-size="16" font-weight="700">Portal</text>
+  <text x="220" y="137" fill="#cbd5e1" font-size="13">one page to start any agent</text>
+
+  <!-- agents -->
+  <g fill="#170f33" stroke="#22d3ee" stroke-opacity=".5">
+    <rect x="18" y="192" width="128" height="104" rx="12"/>
+    <rect x="156" y="192" width="128" height="104" rx="12"/>
+    <rect x="294" y="192" width="128" height="104" rx="12"/>
+  </g>
+  <g fill="#f1f5f9" font-size="14" font-weight="700">
+    <text x="82" y="218">Automation</text><text x="82" y="236">agent</text>
+    <text x="220" y="218">Test design</text><text x="220" y="236">agents</text>
+    <text x="358" y="218">Document</text><text x="358" y="236">converter</text>
+  </g>
+  <g fill="#cbd5e1" font-size="12.5">
+    <text x="82" y="262">runs API and</text><text x="82" y="279">UI checks</text>
+    <text x="220" y="262">requirements to</text><text x="220" y="279">test cases</text>
+    <text x="358" y="262">files to text an</text><text x="358" y="279">AI can read</text>
+  </g>
+
+  <!-- shared rules -->
+  <rect x="18" y="338" width="404" height="58" rx="12" fill="#1b123b" stroke="#a855f7" stroke-dasharray="5 4"/>
+  <text x="220" y="363" fill="#f1f5f9" font-size="15" font-weight="700">Shared rules</text>
+  <text x="220" y="383" fill="#cbd5e1" font-size="13">evidence for every result · ask, don't guess</text>
+
+  <!-- outputs -->
+  <rect x="18" y="422" width="404" height="58" rx="12" fill="#170f33" stroke="#22d3ee" stroke-opacity=".5"/>
+  <text x="220" y="447" fill="#f1f5f9" font-size="15" font-weight="700">Results page</text>
+  <text x="220" y="467" fill="#cbd5e1" font-size="13">test cases · pass or fail · bug drafts · reports</text>
+
+  <!-- review -->
+  <rect x="90" y="506" width="260" height="58" rx="12" fill="#1b123b" stroke="#22d3ee"/>
+  <text x="220" y="531" fill="#22d3ee" font-size="15" font-weight="700">I review</text>
+  <text x="220" y="551" fill="#cbd5e1" font-size="13">before any bug is filed</text>
+</svg>

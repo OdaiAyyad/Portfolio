@@ -60,3 +60,15 @@ Skills: this project no longer shows LangChain, LangGraph or the OpenAI API. The
 | History tutor chatbot | Follow-up questions 20/20 with memory (7/20 without), using 62% fewer input tokens |
 | NLP to SQL | 19 of 20 unseen questions answered correctly; 9/9 dangerous queries blocked |
 | YouTube Video Summary | 96.1% word accuracy in English, 88.5% in Arabic; 18 minute speech summarized in 33 s |
+
+## 7. AI-Assisted QA Agents Platform (portfolio page expanded 2026-12-11)
+
+Internal tool: keep the wording generic (no product names, features or ticket ids).
+
+Proposed:
+> Built a workspace of AI agents (Claude Code, Node.js, Playwright, Jest, Docker) that turns requirements into traceable test cases, runs API and UI checks, and drafts bug reports for review.
+
+Shorter option:
+> Built AI agents that turn requirements into test cases, run API and UI checks and draft bug reports (Claude Code, Node.js, Playwright).
+
+No numbers yet: add them only after Odai confirms they can be public.

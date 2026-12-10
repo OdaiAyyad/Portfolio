@@ -10,8 +10,11 @@ const Projects = (() => {
         {
             id: 'qa-agents-platform', name: 'AI-Assisted QA Agents Platform', short: 'QA Agents Platform', kind: 'Internal tool · JO Academy',
             result: 'Test design to bug drafting', note: 'AI-assisted QA work',
-            what: 'An internal AI-assisted workspace that supports QA work, from test design to bug drafting.',
-            tools: [['claude', 'Claude Code'], ['nodejs', 'Node.js'], ['playwright', 'Playwright'], ['jest', 'Jest']],
+            what: 'A workspace of AI agents I built for my own QA work. Each agent takes one area, reads its requirements, writes test cases, runs checks and drafts bug reports. The agents do the preparation and the repetitive testing; I review the results and decide what is a bug.',
+            tools: [['claude', 'Claude Code'], ['nodejs', 'Node.js'], ['playwright', 'Playwright'], ['jest', 'Jest'], ['docker', 'Docker'], ['jira', 'Jira']],
+            showcase: { title: 'The setup', src: 'assets/projects/qa-agents-platform/demo.svg', alt: 'Diagram: a QA engineer opens a portal that starts three kinds of agents, which follow shared rules and produce results that the engineer reviews', caption: 'A simplified diagram. It is an internal tool, so no code, screenshots or company data are shown.' },
+            how: [['Read', 'The agent collects the requirements into its own knowledge base; anything unclear becomes a question, not a guess'], ['Design', 'It writes test scenarios and test cases, each traced back to a requirement'], ['Run', 'API and UI checks run as scripts; the rest are tested by hand and recorded on the same page'], ['Report', 'A failure with evidence becomes a bug draft, checked for duplicates'], ['Review', 'I check it before anything is filed']],
+            limits: ['It supports a tester; it does not replace manual or exploratory testing.', 'An agent is only as good as the requirements it is given.', 'The code is private because it is built around internal systems.'],
             internal: true
         },
         {
