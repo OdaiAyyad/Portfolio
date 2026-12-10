@@ -16,11 +16,15 @@ const Projects = (() => {
         },
         {
             id: 'driver-monitoring', name: 'Driver Monitoring & Traffic Sign Detection', short: 'Driver Monitoring', kind: 'Computer vision',
-            result: '94.7% mAP50', note: '89.2% mAP50-95 · top 7 of 125 interns',
-            what: 'YOLOv11 models trained on 14,800+ images across two datasets, with text-to-speech alerts for real-time use.',
+            result: '96.1% mAP50', note: 'traffic signs (my model) · 90.9% driver monitoring · top 7 of 125 interns',
+            what: 'A two-model YOLOv11 road-safety system built with a teammate: one model for the road camera (I trained the traffic-sign detector) and one for the in-cabin camera, with text-to-speech alerts for real-time use. Scores come from a held-out test set and were reproduced independently on a second machine.',
             tools: [['ultralytics', 'YOLOv11'], ['opencv', 'OpenCV'], ['python', 'Python']],
             link: REPO('YOLOv11-Powered-Real-Time-Driver-Monitoring-and-Traffic-Sign-Detection-System'),
-            metrics: [['mAP50', 94.7], ['mAP50-95', 89.2]], facts: [['14,800+', 'training images'], ['2', 'datasets'], ['Top 7', 'of 125 interns']]
+            metrics: [['Signs mAP50', 96.1], ['Signs mAP50-95', 82.2], ['Driver mAP50', 90.9], ['Driver mAP50-95', 67.6]], facts: [['14,800+', 'images in two datasets'], ['2', 'models'], ['8.6 FPS', 'full pipeline on a laptop GPU'], ['Top 7', 'of 125 interns']],
+            showcase: { src: 'assets/projects/driver-monitoring/tsd-demo.webp', alt: 'Traffic light detected as red, then green, with confidence scores', caption: 'The traffic-sign model on a street video: the light is read as Red, with a spoken warning, then Green. Output of the real app. Source video: Wikimedia Commons, CC0.' },
+            how: [['Camera', 'In-cabin and road video, frame by frame'], ['Two YOLO11 models', 'Driver (5 classes) and traffic signs (15 classes), one model per camera'], ['Events', 'Detections become events such as "No Seatbelt"'], ['Alert rules', 'Minimum duration and cooldown, so a blink or one noisy frame never triggers'], ['Voice', 'Spoken on a background thread, so the video never pauses']],
+            figures: [['assets/projects/driver-monitoring/tsd-confusion-matrix.png', 'Traffic signs, normalized confusion matrix (test split)'], ['assets/projects/driver-monitoring/dms-confusion-matrix.png', 'Driver monitoring, normalized confusion matrix (test split)']],
+            limits: ['The model also boxes the tram signal in the demo, a signal type it was never trained on.', 'Red Light is the weakest traffic class (recall 0.68); Closed Eye and Cigarette recall is about 0.74.', 'Speed was measured on one laptop GPU (GTX 1650); it is not compared with other hardware.']
         },
         {
             id: 'youtube-ai-agent', name: 'YouTube AI Agent', short: 'YouTube AI Agent', kind: 'Agentic AI',

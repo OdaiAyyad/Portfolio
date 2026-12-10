@@ -270,6 +270,7 @@ a.p-btn:hover { border-color: var(--cyan); background: rgba(var(--cyan-rgb), .14
 .d-fig { margin: 0; }
 .d-fig img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); background: var(--card); }
 .d-fig figcaption { margin-top: 8px; font-size: 12px; color: var(--muted); }
+section > .d-fig { max-width: 440px; margin: 0 auto; }
 .d-figs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .d-steps { display: grid; gap: 8px; list-style: none; counter-reset: step; }
 .d-steps li { counter-increment: step; padding: 12px 14px 12px 48px; position: relative; border: 1px solid var(--line); border-radius: 12px; background: var(--card); font-size: 13px; color: var(--muted); }
