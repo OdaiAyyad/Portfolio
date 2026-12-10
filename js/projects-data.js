@@ -39,9 +39,13 @@ const Projects = (() => {
         },
         {
             id: 'jira-daily-summary', name: 'n8n Jira Daily Summary', short: 'Jira Daily Summary', kind: 'Workflow automation',
-            result: 'A report every day', note: 'sent by email, no manual work',
-            what: 'A local workflow that emails a daily summary of tickets tested and bugs opened, built for timesheet reporting.',
+            result: '14/14 scenarios', note: 'passed end to end · a report by email every working day',
+            what: 'An n8n workflow that emails me what I did in Jira on my last working day: tickets I tested and bugs I opened, with links ready for the timesheet. I tested it against a simulated Jira, which exposed bugs that silently dropped tickets, and fixed them.',
             tools: [['n8n', 'n8n'], ['jira', 'Jira'], ['docker', 'Docker'], ['gmail', 'Gmail']],
+            metrics: [['Before fixes', 71], ['After fixes', 100]], facts: [['14', 'end-to-end test scenarios'], ['5', 'bugs found and fixed'], ['0.18 s', 'to send a 10-ticket report in local tests'], ['60/60', 'tickets listed (was 50)']],
+            showcase: { src: 'assets/projects/jira-daily-summary/demo-email.webp', alt: 'Email listing three tested tickets and two opened bugs, with links to copy into a timesheet', caption: 'The email the workflow produced in a test run. All tickets are made up.' },
+            how: [['Trigger', 'Every working morning, or on demand for any date'], ['Search', 'Three Jira searches find every ticket touched since that day'], ['Check', 'Only my own comments and status changes on that day count'], ['Send', 'One email with both lists; no activity means no email']],
+            limits: ['Tested against a simulated Jira with made-up tickets, not a live site.', 'On tickets with a very long history, an older action could be missed.', 'The 0.18 s (Intel i5-10300H) excludes real Jira and Gmail network delay.'],
             link: REPO('n8n-JIRA-Daily-Summary')
         }
     ];

@@ -15,7 +15,7 @@ Owner: Odai Ayyad. Static site on GitHub Pages (`main` is live). Plain HTML/CSS/
 - For every project, measure and document real numbers (accuracy, speed, size, test counts, hardware) and use them in the resume, portfolio and GitHub README. Only real, reproducible numbers; never estimate. State the hardware next to any speed number and never compare speeds across different machines.
 - Keep a `VERIFICATION.md`-style log per project: what was run, exact versions, results, honest limits (e.g. data leakage). Credit teammates accurately.
 - Any new achievement or metric gets written down at the moment it is measured.
-- Dev hygiene: one conda env per project from `requirements.txt` (conda-forge channel, Miniconda at `C:\Users\3oday\miniconda3`), no system CUDA install (pip torch bundles it; only the NVIDIA driver is needed), delete envs of finished projects, occasionally run `pip cache purge` and `conda clean -a -y`. Remind Odai of this cleanup from time to time. Docker would replace the env for sharing/demos; it does not depend on it.
+- Dev hygiene: one conda env per project from `requirements.txt` (conda-forge channel, Miniconda at `C:\Users\ODAI\miniconda3`), no system CUDA install (pip torch bundles it; only the NVIDIA driver is needed), delete envs of finished projects, occasionally run `pip cache purge` and `conda clean -a -y`. Remind Odai of this cleanup from time to time. Docker would replace the env for sharing/demos; it does not depend on it.
 
 ## Project record: YOLO11 driver monitoring + traffic signs (team project with Anas Kasasbeh)
 - Odai trained TSD (YOLO11m, 15 classes); Anas trained DMS (YOLO11l, 5 classes) and built the alert app. Source: https://github.com/anaskasasbeh/yolo11-driver-monitoring-traffic-signs (models in its Releases).
@@ -26,13 +26,19 @@ Owner: Odai Ayyad. Static site on GitHub Pages (`main` is live). Plain HTML/CSS/
 - 2026-12-09 DMS check: Cigarette 0.65 and Phone 0.87 on test images, correct; DMS pipeline 10.4 FPS on a 300-frame clip (GTX 1650). Portfolio entry in `js/projects-data.js` now uses the verified numbers (Signs 96.1/82.2, Driver 90.9/67.6, 8.6 FPS) and credits Odai with the traffic-sign model only. The old "94.7% mAP50 / 89.2% mAP50-95 / 14,800+ training images" in the portfolio and resume could not be traced to any real run of this project: confirm where they came from, and update the resume to match.
 - Portfolio plan: project page in our identity (not a copy of Anas's site), metrics first, real frames/GIF as the "demo" (GitHub Pages is static), optional Dockerfile for tests/evaluation. Show Odai every image first (no women).
 
+## Project record: n8n Jira Daily Summary
+- Repo clone: `E:\n8n-JIRA-Daily-Summary` (https://github.com/OdaiAyyad/n8n-JIRA-Daily-Summary). Full log: its `VERIFICATION.md`. Tests: `python tests/run_tests.py` (needs Docker; real n8n 3.5.6 + fake Jira + local mail catcher).
+- Verified 2026-12-10 (i5-10300H, Docker 29.10.1): scenarios 10/14 before fixes, 14/14 after; 5 bugs fixed; report time median 0.18 s (10 tickets), 0.51 s (60 tickets), 10 runs each, excluding real Jira/Gmail network delay.
+- Honest limits: never tested against a live Jira or real Gmail; schedule and Saturday rule untested; very long ticket histories may be cut off.
+- Never commit company or personal Jira values to that repo; the workflow ships with placeholders.
+
 ## Positioning and content
 - AI person first, QA included. The AI resume (`assets/Odai_Ayyad_Resume.pdf`) is the source of truth for content and section order. Do not add "Fine Tuning" or "AI Recommendation Engine" (older resume).
 - Odai is NOT presenting as a developer; no GitHub activity/contributions block.
 - QA Agents Platform: simple, high-level details only (security, internal work tool).
 - Volunteering dates follow the resume (end Feb 2026). Treasurer, Event Coordinator, Ambassador have no dates yet. Fab Lab internship stays on the portfolio only.
 - Experience: list ALL skills per role (resume + live site).
-- Education matters a lot: degree network, programs (Samsung SIC, Correlation One), course tiles, Programming Advices roadmap dots (course 5 in progress, 4 done, "25+" unconfirmed). Certificates live in `assets/certificates/`; the source folder is `C:\Users\3oday\Downloads\Certificates` (device-local).
+- Education matters a lot: degree network, programs (Samsung SIC, Correlation One), course tiles, Programming Advices roadmap dots (course 5 in progress, 4 done, "25+" unconfirmed). Certificates live in `assets/certificates/`; the source folder is `C:\Users\ODAI\Downloads\Certificates` (device-local).
 - "Odai Mohammad" on certificates is the official ID name; keep as is.
 - Placeholders (certificate links `cert`, live demo `demo`, project screenshots) stay hidden until data exists.
 
