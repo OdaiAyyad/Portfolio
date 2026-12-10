@@ -43,6 +43,11 @@ Owner: Odai Ayyad. Static site on GitHub Pages (`main` is live). Plain HTML/CSS/
 - Verified 2026-12-10 (`openai/gpt-oss-20b` on Groq, local MiniLM): search 1195-1197 of 1199; 30/30 answers; invented companies refused 30/30 by the code check; exams 10/10 well-formed, 19/20 answer keys confirmed by a second model call, off-document topics refused 5/5 (0/5 before).
 - Honest limits: one company per question; answer keys not human-reviewed; one dataset, one document.
 
+## Project record: Simple Chatbot over ChatGPT (history tutor)
+- Repo clone: `E:\Simple-Chatbot-over-ChatGPT`. Env `tutor` (Python 3.11). Full log: its `VERIFICATION.md`; tests: `python evaluate.py`.
+- Verified 2026-12-10 (`openai/gpt-oss-120b` on Groq): follow-ups 20/20 with memory vs 7/20 without; keeping the last 10 messages sends 62% fewer input tokens over a 30-question chat (14,267 vs 5,352).
+- Honest limits: the model can invent details; only the last 5 exchanges are remembered.
+
 ## Positioning and content
 - AI person first, QA included. The AI resume (`assets/Odai_Ayyad_Resume.pdf`) is the source of truth for content and section order. Do not add "Fine Tuning" or "AI Recommendation Engine" (older resume).
 - Odai is NOT presenting as a developer; no GitHub activity/contributions block.

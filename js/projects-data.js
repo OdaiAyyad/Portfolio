@@ -69,9 +69,14 @@ const Projects = (() => {
             how: [['Embed', 'Company records and document chunks become vectors, computed locally'], ['Search', 'The closest text to the question or topic is retrieved'], ['Check', 'If it does not cover what was asked, the system says so'], ['Generate', 'The model writes the answer or the exam from that text only']],
             limits: ['One company per question; it cannot compare companies.', 'Exam answers were checked by a second model call, not by a person.', 'Tested on one dataset and one short document.']
         }),
-        more('chatgpt-chatbot', 'Simple Chatbot over ChatGPT', 'Conversational AI', 'A hands-on experiment with prompt flow and chat.',
-            'A simple ChatGPT-powered chatbot notebook, a hands-on experiment with prompt flow, chat interactions and practical LLM application structure.',
-            [['openai', 'ChatGPT'], ['agents', 'LLM'], PY, NB], 'Simple-Chatbot-over-ChatGPT'),
+        Object.assign(more('chatgpt-chatbot', 'Simple Chatbot over ChatGPT', 'Conversational AI', 'A history tutor that remembers the conversation.',
+            'A history tutor chatbot built to learn how conversation memory works: a language model remembers nothing, so the chatbot sends the recent conversation with every question. It runs on OpenAI\'s open-weight model through Groq.',
+            [['agents', 'LLM'], ['groq', 'Groq'], ['streamlit', 'Streamlit'], PY], 'Simple-Chatbot-over-ChatGPT'), {
+            metrics: [['With memory', 100], ['Without memory', 35]], facts: [['20/20', 'follow-up questions answered with memory'], ['7/20', 'answered without it'], ['62%', 'fewer tokens by keeping only recent messages']],
+            showcase: { src: 'assets/projects/chatgpt-chatbot/demo.webp', wide: true, alt: 'The tutor answering a question about the first king of Jordan and two follow-up questions', caption: 'A real conversation: the follow-ups only make sense because the bot remembers.' },
+            how: [['Instructions', 'The model is told to act as a Jordanian history tutor'], ['Memory', 'The last 5 questions and answers are sent with each new one'], ['Reply', 'The answer is added to the conversation for next time']],
+            limits: ['The model can state wrong details with confidence.', 'Anything older than the last 5 exchanges is forgotten.', 'Tested on 20 follow-up questions.']
+        }),
         more('nlp-to-sql', 'NLP to SQL', 'Natural language processing', 'Turns natural language questions into SQL-style queries.',
             'A notebook-based NLP experiment for translating natural language questions into SQL-style queries, connecting language understanding with structured data access.',
             [['nlp', 'NLP'], ['sql', 'SQL'], PY, NB], 'NLP-to-SQL'),
