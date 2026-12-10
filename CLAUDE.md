@@ -2,7 +2,10 @@
 
 Owner: Odai Ayyad. Static site on GitHub Pages (`main` is live). Plain HTML/CSS/JS, no build step.
 
+**Read `PLAYBOOK.md`** before improving a project, editing the resume (`RESUME_UPDATES.md`) or adding QA Agents Platform details. This repo is public.
+
 ## Working rules
+- No Claude co-author or "Generated with" line in commits of any repo except this one.
 - **Do not commit or push.** After each edit, give Odai a commit title and the target branch; Odai commits and pushes.
 - Answer point by point, in the order Odai raised them.
 - Verify before declaring done (check the page, phone layout, performance).
