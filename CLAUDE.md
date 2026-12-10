@@ -32,6 +32,12 @@ Owner: Odai Ayyad. Static site on GitHub Pages (`main` is live). Plain HTML/CSS/
 - Honest limits: never tested against a live Jira or real Gmail; schedule and Saturday rule untested; very long ticket histories may be cut off.
 - Never commit company or personal Jira values to that repo; the workflow ships with placeholders.
 
+## Project record: QA Routing RAG Chatbot
+- Repo: https://github.com/OdaiAyyad/QA-Routing-RAG-Chatbot, clone at `E:\Bitrix24-RAG-LLM-Chatbot` (local folder keeps the old name). Env `ragchat` (Python 3.11). Full log: its `VERIFICATION.md`. Tests: `python tests/evaluate.py` (needs `GROQ_API_KEY` in `.env`, never committed).
+- Verified 2026-12-10, 38 held-out questions, `openai/gpt-oss-20b`: original as shipped 9/38; original logic with a working model 28/38 (73.7%); after fixes 37/38 (97.4%). Median 0.65 s per question including the Groq API.
+- Honest limits: small self-written test set, sample knowledge base, no conversation memory.
+- The knowledge base is sample data. Never add company content or names to it.
+
 ## Positioning and content
 - AI person first, QA included. The AI resume (`assets/Odai_Ayyad_Resume.pdf`) is the source of truth for content and section order. Do not add "Fine Tuning" or "AI Recommendation Engine" (older resume).
 - Odai is NOT presenting as a developer; no GitHub activity/contributions block.

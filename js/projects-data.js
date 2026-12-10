@@ -53,9 +53,14 @@ const Projects = (() => {
     const more = (id, name, kind, line, what, tools, repo) => ({ id, name, kind, line, what, tools, link: REPO(repo) });
     const PY = ['python', 'Python'], NB = ['jupyter', 'Notebook'];
     const MORE = [
-        more('qa-routing-chatbot', 'QA Routing RAG Chatbot', 'Generative AI', 'Answers from a knowledge base and escalates what it cannot answer.',
-            'Streamlit chatbot that retrieves answers from a CSV knowledge base with FAISS and MiniLM embeddings, uses a Groq-hosted LLM to classify and answer questions, and logs unanswered ones as escalations to the QA team.',
-            [['rag', 'RAG'], ['vectordb', 'FAISS'], ['groq', 'Groq'], ['streamlit', 'Streamlit']], 'Bitrix24-RAG-LLM-Chatbot'),
+        Object.assign(more('qa-routing-chatbot', 'QA Routing RAG Chatbot', 'Generative AI', 'Answers from a knowledge base and escalates what it cannot answer.',
+            'A support chatbot that answers from a knowledge base, sends what it cannot answer to the QA team, and declines off-topic questions. I built a test set for it, found that it missed half of the questions it should have answered, and fixed the cause.',
+            [['rag', 'RAG'], ['vectordb', 'FAISS'], ['groq', 'Groq'], ['streamlit', 'Streamlit']], 'QA-Routing-RAG-Chatbot'), {
+            metrics: [['Before fixes', 73.7], ['After fixes', 97.4]], facts: [['37/38', 'held-out questions correct'], ['19/20', 'reworded questions answered (was 10)'], ['10/10', 'unknown questions escalated, not guessed'], ['0.65 s', 'median per question, including the LLM API']],
+            showcase: { src: 'assets/projects/qa-routing-chatbot/chat-demo.webp', wide: true, alt: 'The chatbot answering one question, sending another to the QA team and declining an off-topic one', caption: 'A real run: one answer from the knowledge base, one escalation, one polite refusal. Sample data.' },
+            how: [['Classify', 'An LLM sorts the message: support, small talk or off-topic'], ['Search', 'MiniLM embeddings and FAISS find the 3 closest knowledge base entries'], ['Answer', 'The LLM answers only if one of them covers the question, and names it'], ['Escalate', 'Otherwise a ticket is logged for the QA team']],
+            limits: ['The test set is small: 38 held-out questions, written for this project.', 'The knowledge base is sample data for a fictional platform.', 'Each message is handled on its own, with no conversation memory.']
+        }),
         more('rag-exam-generator', 'RAG Question Answering & Exam Generator', 'Generative AI', 'Answers questions and writes exam questions from source material.',
             'Two Retrieval-Augmented Generation projects: one answers questions about 1,199 startups using embeddings, the other uses a LangChain agent and FAISS to write multiple-choice exam questions from a document.',
             [['rag', 'RAG'], ['langchain', 'LangChain'], ['vectordb', 'FAISS'], ['openai', 'OpenAI API']], 'RAG-Question-Answering'),
