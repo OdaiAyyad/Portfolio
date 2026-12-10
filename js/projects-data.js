@@ -61,9 +61,14 @@ const Projects = (() => {
             how: [['Classify', 'An LLM sorts the message: support, small talk or off-topic'], ['Search', 'MiniLM embeddings and FAISS find the 3 closest knowledge base entries'], ['Answer', 'The LLM answers only if one of them covers the question, and names it'], ['Escalate', 'Otherwise a ticket is logged for the QA team']],
             limits: ['The test set is small: 38 held-out questions, written for this project.', 'The knowledge base is sample data for a fictional platform.', 'Each message is handled on its own, with no conversation memory.']
         }),
-        more('rag-exam-generator', 'RAG Question Answering & Exam Generator', 'Generative AI', 'Answers questions and writes exam questions from source material.',
-            'Two Retrieval-Augmented Generation projects: one answers questions about 1,199 startups using embeddings, the other uses a LangChain agent and FAISS to write multiple-choice exam questions from a document.',
-            [['rag', 'RAG'], ['langchain', 'LangChain'], ['vectordb', 'FAISS'], ['openai', 'OpenAI API']], 'RAG-Question-Answering'),
+        Object.assign(more('rag-exam-generator', 'RAG Question Answering & Exam Generator', 'Generative AI', 'Answers questions and writes exam questions from source material.',
+            'Two Retrieval-Augmented Generation projects: one answers questions about 1,199 startups, the other uses a LangChain agent to write multiple-choice exam questions from a document. I tested both and made them say "I don\'t know" instead of making things up.',
+            [['rag', 'RAG'], ['langchain', 'LangChain'], ['vectordb', 'FAISS'], ['groq', 'Groq']], 'RAG-Question-Answering'), {
+            metrics: [['Right record found', 99.7], ['Answer keys confirmed', 95]], facts: [['30/30', 'questions about companies answered correctly'], ['19/20', 'exam answer keys confirmed by a second check'], ['5/5', 'off-document exam topics refused (was 0)'], ['30/30', 'made-up companies refused']],
+            showcase: { src: 'assets/projects/rag-exam-generator/demo.webp', wide: true, alt: 'Three answers about companies, including one refusal, and two generated multiple-choice questions', caption: 'Real output from both projects.' },
+            how: [['Embed', 'Company records and document chunks become vectors, computed locally'], ['Search', 'The closest text to the question or topic is retrieved'], ['Check', 'If it does not cover what was asked, the system says so'], ['Generate', 'The model writes the answer or the exam from that text only']],
+            limits: ['One company per question; it cannot compare companies.', 'Exam answers were checked by a second model call, not by a person.', 'Tested on one dataset and one short document.']
+        }),
         more('chatgpt-chatbot', 'Simple Chatbot over ChatGPT', 'Conversational AI', 'A hands-on experiment with prompt flow and chat.',
             'A simple ChatGPT-powered chatbot notebook, a hands-on experiment with prompt flow, chat interactions and practical LLM application structure.',
             [['openai', 'ChatGPT'], ['agents', 'LLM'], PY, NB], 'Simple-Chatbot-over-ChatGPT'),

@@ -38,6 +38,11 @@ Owner: Odai Ayyad. Static site on GitHub Pages (`main` is live). Plain HTML/CSS/
 - Honest limits: small self-written test set, sample knowledge base, no conversation memory.
 - The knowledge base is sample data. Never add company content or names to it.
 
+## Project record: RAG Question Answering & Exam Generator
+- Repo clone: `E:\RAG-Question-Answering`. Env `ragqa` (Python 3.11). Full log: its `VERIFICATION.md`; each folder has `evaluate.py`. `unicorns.csv` is not committed (source copy under Desktop `Unihance\...\Text Embedding\`).
+- Verified 2026-12-10 (`openai/gpt-oss-20b` on Groq, local MiniLM): search 1195-1197 of 1199; 30/30 answers; invented companies refused 30/30 by the code check; exams 10/10 well-formed, 19/20 answer keys confirmed by a second model call, off-document topics refused 5/5 (0/5 before).
+- Honest limits: one company per question; answer keys not human-reviewed; one dataset, one document.
+
 ## Positioning and content
 - AI person first, QA included. The AI resume (`assets/Odai_Ayyad_Resume.pdf`) is the source of truth for content and section order. Do not add "Fine Tuning" or "AI Recommendation Engine" (older resume).
 - Odai is NOT presenting as a developer; no GitHub activity/contributions block.
