@@ -85,9 +85,14 @@ const Projects = (() => {
             how: [['Describe', 'The model gets each column with its type and real example values'], ['Write', 'It replies with one SQL query, or says the data cannot answer'], ['Run', 'The database only allows reading, and a failed query gets one retry']],
             limits: ['Works on one table.', 'A vague question gets only one interpretation.', 'It can answer a question it should refuse. Tested on 20 questions.']
         }),
-        more('books-recommendation', 'Books Recommendation System', 'Machine learning', 'Suggests books from user and item patterns.',
-            'A recommendation-system notebook for suggesting books based on user or item patterns, practicing data preprocessing, similarity logic and recommendation workflows.',
-            [['recommend', 'Recommenders'], ['ml', 'ML'], PY, NB], 'Books-Recommendation-System'),
+        Object.assign(more('books-recommendation', 'Books Recommendation System', 'Machine learning', 'Type a book you liked and get books like it.',
+            'Type a book you liked, even with a spelling mistake, or describe what you are in the mood for. Every book description is turned into numbers that capture its meaning, and the closest books are suggested. It runs fully on your own computer, with no paid service.',
+            [['recommend', 'Recommenders'], ['ml', 'ML'], ['streamlit', 'Streamlit'], PY], 'Books-Recommendation-System'), {
+            metrics: [['Free model', 65.2], ['Paid model', 68.3]], facts: [['6,328', 'books to search'], ['65.2%', 'of the time another book by the same author is suggested'], ['200/200', 'misspelled titles still found']],
+            showcase: { src: 'assets/projects/books-recommendation/demo.webp', wide: true, alt: 'The app turning the misspelled search the hobit into recommendations related to The Hobbit', caption: 'A real search with a typo: the right book is found and similar ones suggested.' },
+            how: [['Read', 'Each title and description is turned into numbers that capture its meaning'], ['Find', 'The typed title is matched, even when misspelled'], ['Suggest', 'The books with the closest meaning are listed']],
+            limits: ['Suggestions come from descriptions, not from what other readers liked.', 'The free model is slightly behind the paid one it replaced (65.2% against 68.3%).', 'No person rated the recommendations.']
+        }),
         Object.assign(more('youtube-video-summary', 'YouTube Video Summary', 'AI productivity', 'Turns a YouTube link into the main points, in Arabic or English.',
             'Paste a YouTube link and get the main points and the full transcript, in Arabic or English. Whisper turns the speech into text and a language model summarizes it, so a long video can be read in a minute.',
             [['summary', 'Summarization'], ['groq', 'Groq'], ['streamlit', 'Streamlit'], PY], 'YouTube-Video-Summary'), {

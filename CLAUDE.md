@@ -61,6 +61,11 @@ Owner: Odai Ayyad. Static site on GitHub Pages (`main` is live). Plain HTML/CSS/
 - Verified 2026-12-11 (`whisper-large-v3-turbo` + `openai/gpt-oss-120b` on Groq): word accuracy English 96.1%, Arabic 88.5% (30 FLEURS clips each); 18 min speech link-to-summary 33 s (one run). The first version's upload for that speech was 25.1 MB, over the 25 MB limit.
 - Honest limits: clean read speech only; summary quality not scored and can blur details.
 
+## Project record: Books Recommendation System
+- Repo clone: `E:\Books-Recommendation-System`. Env `books` (Python 3.11). Full log: its `VERIFICATION.md`; tests: `python evaluate.py`. `data/books_dataset.csv` is not committed (source copy under Desktop `Unihance\...\Text Embedding\`).
+- Verified 2026-12-11 (i5-10300H, GTX 1650), 1,639 held-out books: same author suggested 65.2% (first version, paid OpenAI: 68.3%; random 1.0%); same category 34.5% (35.8%; random 11.3%). 6,328 books searchable (was 3,000). Misspelled title starts found 200/200.
+- Honest limits: stand-in measures, no human rating; slightly behind the paid model.
+
 ## Postman-Practicing is not a project
 - Decided by Odai 2026-12-11: it is course work. Keep the repo as it is (no polishing) and keep it off the portfolio.
 
