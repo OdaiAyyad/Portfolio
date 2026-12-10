@@ -53,6 +53,14 @@ Owner: Odai Ayyad. Static site on GitHub Pages (`main` is live). Plain HTML/CSS/
 - Verified 2026-12-11 (`openai/gpt-oss-20b` on Groq, 20 unseen questions): first version as written 0/20; its prompt with the reply parsed properly 16/20; current 19/20. Dangerous SQL blocked 9/9; change requests refused 4/5; unanswerable refused 4/5. Median 0.38 s per question including the API.
 - Honest limits: one table, small self-written test set, can answer a question it should refuse.
 
+## Project record: YouTube Video Summary
+- Repo clone: `E:\YouTube-Video-Summary`. Env `ytsum` (Python 3.11). Full log: its `VERIFICATION.md`; tests: `python evaluate.py`.
+- Verified 2026-12-11 (`whisper-large-v3-turbo` + `openai/gpt-oss-120b` on Groq): word accuracy English 96.1%, Arabic 88.5% (30 FLEURS clips each); 18 min speech link-to-summary 33 s (one run). The first version's upload for that speech was 25.1 MB, over the 25 MB limit.
+- Honest limits: clean read speech only; summary quality not scored and can blur details.
+
+## Postman-Practicing is not a project
+- Decided by Odai 2026-12-11: it is course work. Keep the repo as it is (no polishing) and keep it off the portfolio.
+
 ## Positioning and content
 - AI person first, QA included. The AI resume (`assets/Odai_Ayyad_Resume.pdf`) is the source of truth for content and section order. Do not add "Fine Tuning" or "AI Recommendation Engine" (older resume).
 - Odai is NOT presenting as a developer; no GitHub activity/contributions block.

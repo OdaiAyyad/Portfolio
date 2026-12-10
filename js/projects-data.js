@@ -88,12 +88,14 @@ const Projects = (() => {
         more('books-recommendation', 'Books Recommendation System', 'Machine learning', 'Suggests books from user and item patterns.',
             'A recommendation-system notebook for suggesting books based on user or item patterns, practicing data preprocessing, similarity logic and recommendation workflows.',
             [['recommend', 'Recommenders'], ['ml', 'ML'], PY, NB], 'Books-Recommendation-System'),
-        more('youtube-video-summary', 'YouTube Video Summary', 'AI productivity', 'Turns long videos into short notes.',
-            'Notebook project for summarizing YouTube video content, turning long-form video material into concise notes and useful extracted information.',
-            [['summary', 'Summarization'], ['nlp', 'NLP'], PY, NB], 'YouTube-Video-Summary'),
-        more('postman-e2e-api', 'Courses API E2E Testing', 'API testing', 'Postman collection that tests a Courses API from login to delete.',
-            'Postman collection that tests a Courses API end to end: login, create, read, edit, delete, then confirms the deleted course is gone. Runs locally against json-server, with a Newman HTML report.',
-            [['postman', 'Postman'], ['json', 'json-server'], ['restapi', 'REST API']], 'Postman-Practicing')
+        Object.assign(more('youtube-video-summary', 'YouTube Video Summary', 'AI productivity', 'Turns a YouTube link into the main points, in Arabic or English.',
+            'Paste a YouTube link and get the main points and the full transcript, in Arabic or English. Whisper turns the speech into text and a language model summarizes it, so a long video can be read in a minute.',
+            [['summary', 'Summarization'], ['groq', 'Groq'], ['streamlit', 'Streamlit'], PY], 'YouTube-Video-Summary'), {
+            metrics: [['English speech', 96.1], ['Arabic speech', 88.5]], facts: [['33 s', 'to summarize an 18 minute speech'], ['96.1%', 'of English words transcribed correctly'], ['88.5%', 'of Arabic words transcribed correctly']],
+            showcase: { src: 'assets/projects/youtube-video-summary/demo.webp', wide: true, alt: 'The app showing a bullet point summary of President Kennedy\'s speech at Rice University', caption: 'A real run on President Kennedy\'s 18 minute speech at Rice University.' },
+            how: [['Download', 'The audio is taken from the video and cut into 10 minute pieces'], ['Transcribe', 'Whisper turns each piece into text'], ['Summarize', 'A language model writes the main points; long videos are summarized part by part']],
+            limits: ['The summary can blur details, so check numbers against the transcript.', 'Accuracy was measured on 30 clear recordings per language; noisy audio will do worse.', 'The free service limits how much audio can be processed per day.']
+        })
     ];
 
     const ALL = [...FEATURED, ...MORE];
