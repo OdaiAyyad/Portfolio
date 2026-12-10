@@ -28,9 +28,13 @@ const Projects = (() => {
         },
         {
             id: 'youtube-ai-agent', name: 'YouTube AI Agent', short: 'YouTube AI Agent', kind: 'Agentic AI',
-            result: 'Multi-tool agent', note: 'with conversation memory',
-            what: 'Helps with YouTube content strategy: titles, descriptions, thumbnails, posting schedules and analytics questions.',
-            tools: [['langchain', 'LangChain'], ['langgraph', 'LangGraph'], ['openai', 'OpenAI API'], ['python', 'Python']],
+            result: '54/54 checks', note: 'after the agent corrects itself · 6 real videos',
+            what: 'Paste a YouTube link and get chapters, titles, a description, a thumbnail and Shorts ideas. The agent checks every quote and timestamp against what the video actually says, and fixes what fails.',
+            tools: [['claude', 'Claude'], ['python', 'Python'], ['streamlit', 'Streamlit'], ['agents', 'AI agent']],
+            metrics: [['First draft', 89], ['Self-corrected', 100]], facts: [['164 min', 'of video tested'], ['22.8 s', 'median per video'], ['54', 'checks across 6 videos'], ['20', 'automated tests']],
+            showcase: { src: 'assets/projects/youtube-ai-agent/demo.webp', wide: true, alt: 'The app turning a YouTube link into a content kit with all checks passed', caption: 'A real run on an 18-minute video: the first draft failed one check, and the agent corrected it.' },
+            how: [['Captions', 'Read from the YouTube link, no API key needed'], ['Draft', 'Claude writes chapters, titles, a description, thumbnail text and three Shorts'], ['Check', 'Code verifies each quote and timestamp against the captions'], ['Correct', 'Anything that fails is sent back to be fixed']],
+            limits: ['The checks prove quotes, times and lengths are right, not that the writing is good.', 'Tested on 6 English videos, mostly from one educational channel.'],
             link: REPO('YouTube-AI-Agent')
         },
         {
