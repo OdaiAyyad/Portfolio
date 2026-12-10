@@ -77,9 +77,14 @@ const Projects = (() => {
             how: [['Instructions', 'The model is told to act as a Jordanian history tutor'], ['Memory', 'The last 5 questions and answers are sent with each new one'], ['Reply', 'The answer is added to the conversation for next time']],
             limits: ['The model can state wrong details with confidence.', 'Anything older than the last 5 exchanges is forgotten.', 'Tested on 20 follow-up questions.']
         }),
-        more('nlp-to-sql', 'NLP to SQL', 'Natural language processing', 'Turns natural language questions into SQL-style queries.',
-            'A notebook-based NLP experiment for translating natural language questions into SQL-style queries, connecting language understanding with structured data access.',
-            [['nlp', 'NLP'], ['sql', 'SQL'], PY, NB], 'NLP-to-SQL'),
+        Object.assign(more('nlp-to-sql', 'NLP to SQL', 'Natural language processing', 'Ask a question in English, get the SQL and the answer.',
+            'Ask a question about sales data in plain English and a language model writes the SQL. The query runs on a read-only database, so you see both the query and the result, and nothing can be changed.',
+            [['nlp', 'NLP'], ['sql', 'SQL'], ['groq', 'Groq'], ['streamlit', 'Streamlit'], PY], 'NLP-to-SQL'), {
+            metrics: [['Current version', 95], ['Earlier prompt', 80]], facts: [['19/20', 'unseen questions answered correctly'], ['9/9', 'dangerous queries blocked'], ['0.38 s', 'median time per question']],
+            showcase: { src: 'assets/projects/nlp-to-sql/demo.webp', wide: true, alt: 'The app showing the SQL, a bar chart and a table for total sales per product line', caption: 'A real question: the SQL the model wrote, and its result.' },
+            how: [['Describe', 'The model gets each column with its type and real example values'], ['Write', 'It replies with one SQL query, or says the data cannot answer'], ['Run', 'The database only allows reading, and a failed query gets one retry']],
+            limits: ['Works on one table.', 'A vague question gets only one interpretation.', 'It can answer a question it should refuse. Tested on 20 questions.']
+        }),
         more('books-recommendation', 'Books Recommendation System', 'Machine learning', 'Suggests books from user and item patterns.',
             'A recommendation-system notebook for suggesting books based on user or item patterns, practicing data preprocessing, similarity logic and recommendation workflows.',
             [['recommend', 'Recommenders'], ['ml', 'ML'], PY, NB], 'Books-Recommendation-System'),

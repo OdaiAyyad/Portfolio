@@ -48,6 +48,11 @@ Owner: Odai Ayyad. Static site on GitHub Pages (`main` is live). Plain HTML/CSS/
 - Verified 2026-12-10 (`openai/gpt-oss-120b` on Groq): follow-ups 20/20 with memory vs 7/20 without; keeping the last 10 messages sends 62% fewer input tokens over a 30-question chat (14,267 vs 5,352).
 - Honest limits: the model can invent details; only the last 5 exchanges are remembered.
 
+## Project record: NLP to SQL
+- Repo clone: `E:\NLP-to-SQL`. Env `nlsql` (Python 3.11). Full log: its `VERIFICATION.md`; tests: `python evaluate.py`. `data/sales_data_sample.csv` is not committed (source copy under Desktop `Unihance\...\NLP to SQL\`).
+- Verified 2026-12-11 (`openai/gpt-oss-20b` on Groq, 20 unseen questions): first version as written 0/20; its prompt with the reply parsed properly 16/20; current 19/20. Dangerous SQL blocked 9/9; change requests refused 4/5; unanswerable refused 4/5. Median 0.38 s per question including the API.
+- Honest limits: one table, small self-written test set, can answer a question it should refuse.
+
 ## Positioning and content
 - AI person first, QA included. The AI resume (`assets/Odai_Ayyad_Resume.pdf`) is the source of truth for content and section order. Do not add "Fine Tuning" or "AI Recommendation Engine" (older resume).
 - Odai is NOT presenting as a developer; no GitHub activity/contributions block.
