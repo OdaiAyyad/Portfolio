@@ -60,6 +60,7 @@ Skills: this project no longer shows LangChain, LangGraph or the OpenAI API. The
 | History tutor chatbot | Follow-up questions 20/20 with memory (7/20 without), using 62% fewer input tokens |
 | NLP to SQL | 19 of 20 unseen questions answered correctly; 9/9 dangerous queries blocked |
 | YouTube Video Summary | 96.1% word accuracy in English, 88.5% in Arabic; 18 minute speech summarized in 33 s |
+| Books Recommendation System | Made 6,328 books searchable (up from 3,000); suggested a book by the same author for 65.2% of 1,639 held-out books (random: 1.0%; first version on a paid OpenAI model: 68.3%) |
 
 ## 7. AI-Assisted QA Agents Platform (portfolio page expanded 2026-12-11)
 
