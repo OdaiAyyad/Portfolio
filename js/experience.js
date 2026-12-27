@@ -10,7 +10,7 @@
             skills: [
                 ['Testing', [['manual', 'Manual testing'], ['regression', 'Regression testing'], ['exploratory', 'Exploratory testing'], ['apitest', 'API testing']]],
                 ['API &amp; tracking', [['postman', 'Postman'], ['restapi', 'REST APIs'], ['jira', 'Jira']]],
-                ['AI &amp; automation', [['claude', 'Claude Code'], ['playwright', 'Playwright'], ['jest', 'Jest'], ['nodejs', 'Node.js'], ['docker', 'Docker']]]
+                ['AI &amp; automation', [['claude', 'Claude Code'], ['playwright', 'Playwright'], ['jest', 'Jest'], ['docker', 'Docker']]]
             ]
         },
         {
@@ -50,7 +50,7 @@
     const role = (r) => `<article><i class="x-mark">${logo(r.mark)}</i><header><h3>${r.role}</h3><span class="x-dates mono">${r.dates}</span></header><p class="x-place">${r.place}</p>${stats(r)}${points(r)}${skills(r)}</article>`;
 
     document.querySelector('#experienceBody').innerHTML = `<div class="x-trail">${ROLES.map(role).join('')}</div>`;
-    /* on phones the skills sit behind a button (CSS hides the button on computers) */
+    /* each role's skills sit behind a button */
     document.querySelector('#experienceBody').addEventListener('click', (ev) => {
         const b = ev.target.closest('.x-toggle');
         if (b) b.setAttribute('aria-expanded', b.nextElementSibling.classList.toggle('open'));
