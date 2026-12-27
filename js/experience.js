@@ -6,17 +6,17 @@
         {
             role: 'Quality Assurance Officer', place: 'JO Academy · Jordan', dates: 'Jan 2026 - Present', mark: 'manual',
             stats: [['430+', 'bugs reported'], ['700+', 'work items tested'], ['2M+', 'students on the platform']],
-            points: ['Reported 430+ bugs and tested 700+ work items in Jira across the web application, admin platform and backend APIs of an ed-tech platform serving 2M+ students, with reproduction steps, expected and actual results, and evidence.', 'Validate REST APIs in Postman, covering responses, edge cases, permissions, error handling and status codes.', 'Run manual, regression and exploratory testing on web and admin features, and retest fixes returned by developers.', 'Use Claude Code and custom automation to speed up test design, execution evidence and bug drafting.'],
+            points: ['Report bugs and test work items in Jira across the web application, admin platform and backend APIs of an ed-tech platform, with reproduction steps, expected and actual results, and evidence.', 'Validate REST APIs in Postman, covering responses, edge cases, permissions, error handling and status codes.', 'Run manual, regression and exploratory testing on web and admin features, and retest fixes returned by developers.', 'Use Claude Code and custom automation to speed up test design, execution evidence and bug drafting.'],
             skills: [
                 ['Testing', [['manual', 'Manual testing'], ['regression', 'Regression testing'], ['exploratory', 'Exploratory testing'], ['apitest', 'API testing']]],
                 ['API &amp; tracking', [['postman', 'Postman'], ['restapi', 'REST APIs'], ['jira', 'Jira']]],
-                ['AI &amp; automation', [['claude', 'Claude Code'], ['playwright', 'Playwright'], ['jest', 'Jest'], ['nodejs', 'Node.js'], ['docker', 'Docker']]]
+                ['AI &amp; automation', [['claude', 'Claude Code'], ['playwright', 'Playwright'], ['jest', 'Jest'], ['docker', 'Docker']]]
             ]
         },
         {
             role: 'AI Intern', place: 'Unihance · Jordan', dates: 'Nov 2024 - Jun 2025', mark: 'ml',
             stats: [['Top 7', 'of 125 interns on technical performance']],
-            points: ['Trained regression, classification and clustering models, plus ANNs, CNNs and RNNs, with Pandas, NumPy and Scikit-learn.', 'Built LLM prototypes and agentic workflows using Transformers, RAG, prompt engineering, LangChain, LangGraph and the OpenAI API.', 'Ranked top 7 of 125 interns on technical performance with a YOLOv11 driver-monitoring and traffic-sign project.'],
+            points: ['Trained regression, classification and clustering models, plus ANNs, CNNs and RNNs, with Pandas, NumPy and Scikit-learn.', 'Built LLM prototypes and agentic workflows using Transformers, RAG, prompt engineering, LangChain, LangGraph and the OpenAI API.', 'Co-built a YOLOv11 driver-monitoring and traffic-sign detection system.'],
             skills: [
                 ['Data', [['python', 'Python'], ['pandas', 'Pandas'], ['numpy', 'NumPy'], ['scikitlearn', 'Scikit-learn']]],
                 ['Models', [[null, 'Regression'], [null, 'Classification'], [null, 'Clustering'], [null, 'ANN'], [null, 'CNN'], [null, 'RNN']]],
@@ -50,7 +50,7 @@
     const role = (r) => `<article><i class="x-mark">${logo(r.mark)}</i><header><h3>${r.role}</h3><span class="x-dates mono">${r.dates}</span></header><p class="x-place">${r.place}</p>${stats(r)}${points(r)}${skills(r)}</article>`;
 
     document.querySelector('#experienceBody').innerHTML = `<div class="x-trail">${ROLES.map(role).join('')}</div>`;
-    /* on phones the skills sit behind a button (CSS hides the button on computers) */
+    /* each role's skills sit behind a button */
     document.querySelector('#experienceBody').addEventListener('click', (ev) => {
         const b = ev.target.closest('.x-toggle');
         if (b) b.setAttribute('aria-expanded', b.nextElementSibling.classList.toggle('open'));

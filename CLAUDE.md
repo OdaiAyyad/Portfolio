@@ -2,13 +2,13 @@
 
 Owner: Odai Ayyad. Static site on GitHub Pages (`main` is live). Plain HTML/CSS/JS, no build step.
 
-**Read `PLAYBOOK.md`** before improving a project, editing the resume (resume sources and `RESUME_UPDATES.md` now live in the private Resumes-Hub repo, `Documents/Odai Resume Project`) or adding QA Agents Platform details. This repo is public.
+**Read `PLAYBOOK.md`** before improving a project, editing the resume (resume sources and `RESUME_UPDATES.md` now live in the private Resumes-Hub repo, local folder `Resumes-Hub`) or adding QA Agents Platform details. This repo is public.
 
 ## Working rules
 - No Claude co-author or "Generated with" line in commits of any repo except this one.
 - **Do not commit or push.** After each edit, give Odai a commit title and the target branch; Odai commits and pushes.
 - Answer point by point, in the order Odai raised them.
-- Whenever any project is enhanced (GitHub or portfolio), add it to `RESUME_UPDATES.md` in the private Resumes-Hub repo (`Documents/Odai Resume Project/RESUME_UPDATES.md`, never in this public repo) in the same task. Odai updates the resume later, in another chat, from that file.
+- Whenever any project is enhanced (GitHub or portfolio), add it to `RESUME_UPDATES.md` in the private Resumes-Hub repo (never in this public repo) in the same task. At the end of the editing round, apply all logged resume changes once, export the PDFs and copy the AI PDF to `assets/Odai_Ayyad_Resume.pdf`.
 - Verify before declaring done (check the page, phone layout, performance).
 - View every new photo before using it and ask approval before pushing new photos.
 - No images with women anywhere (including art or screen thumbnails). Project images must be real photos related to the project (Pexels is fine).
@@ -80,7 +80,7 @@ Owner: Odai Ayyad. Static site on GitHub Pages (`main` is live). Plain HTML/CSS/
 - QA Agents Platform: simple, high-level details only (security, internal work tool).
 - Volunteering dates follow the resume (end Feb 2026). Treasurer, Event Coordinator, Ambassador have no dates yet. Fab Lab internship stays on the portfolio only.
 - Experience: list ALL skills per role (resume + live site).
-- Education matters a lot: degree network, programs (Samsung SIC, Correlation One), course tiles, Programming Advices roadmap dots (course 5 in progress, 4 done, "25+" unconfirmed). Certificates live in `assets/certificates/`; the source folder is `C:\Users\ODAI\Downloads\Certificates` (device-local).
+- Education matters a lot: degree network, programs (Samsung SIC, Correlation One), course tiles, Programming Advices roadmap dots (course 5 in progress, 4 done; the unconfirmed "25+" total was removed from the site on 2026-12-27). Certificates live in `assets/certificates/`; the source folder is `C:\Users\ODAI\Downloads\Certificates` (device-local).
 - "Odai Mohammad" on certificates is the official ID name; keep as is.
 - Placeholders (certificate links `cert`, live demo `demo`, project screenshots) stay hidden until data exists.
 

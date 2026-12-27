@@ -15,10 +15,9 @@ const BLUE = 'var(--cyan)', PURPLE = 'var(--violet)', SKY = 'var(--sky)', PINK =
 const TOOLS = [
     ['python', 'Python', SKY], ['openai', 'OpenAI API', BLUE], ['langchain', 'LangChain', BLUE], ['langgraph', 'LangGraph', BLUE],
     ['claude', 'Claude Code', BLUE], ['tensorflow', 'TensorFlow', PURPLE], ['opencv', 'OpenCV', PURPLE], ['ultralytics', 'YOLOv11', PURPLE],
-    ['huggingface', 'Transformers', BLUE], ['scikitlearn', 'Scikit-learn', PURPLE], ['docker', 'Docker', SKY], ['fastapi', 'FastAPI', SKY],
+    ['huggingface', 'Transformers', BLUE], ['scikitlearn', 'Scikit-learn', PURPLE], ['docker', 'Docker', SKY],
     ['postman', 'Postman', PINK], ['playwright', 'Playwright', PINK], ['n8n', 'n8n', PINK], ['github', 'GitHub', SKY],
-    ['keras', 'Keras', PURPLE], ['jira', 'Jira', PINK], ['jest', 'Jest', PINK], ['git', 'Git', SKY],
-    ['nodejs', 'Node.js', SKY], ['cplusplus', 'C++', SKY]
+    ['keras', 'Keras', PURPLE], ['jira', 'Jira', PINK], ['jest', 'Jest', PINK], ['git', 'Git', SKY]
 ];
 
 /* Agreed for the hero: an agent picks tools, calm rotation. */
@@ -37,7 +36,12 @@ $('.links').addEventListener('click', () => setMenu(false));
 const field = $('#field');
 function onScroll() {
     let current = 'home';
-    for (const s of $$('main > section')) if (s.getBoundingClientRect().top <= innerHeight * .4) current = s.id;
+    for (const s of $$('main > section')) if (s.getBoundingClientRect().top <= innerHeight * .2) current = s.id;
+    /* the last sections cannot reach the top: at the page end, keep the one that was clicked */
+    if (scrollY >= document.documentElement.scrollHeight - innerHeight - 2) {
+        const picked = $$('main > section').find((s) => `#${s.id}` === location.hash && s.getBoundingClientRect().top >= 0);
+        current = picked ? picked.id : 'contact';
+    }
     for (const a of $$('.links a, .dock a')) a.classList.toggle('on', a.hash === `#${current}`);
     const p = clamp(scrollY / (document.documentElement.scrollHeight - innerHeight || 1));
     $('.signal').style.width = `${p * 100}%`;
@@ -46,6 +50,7 @@ function onScroll() {
     field.style.opacity = shown * .5;
 }
 addEventListener('scroll', onScroll, { passive: true });
+addEventListener('hashchange', onScroll);
 
 /* ---------- about: the resume summary, word for word ---------- */
 const SUMMARY = 'AI and Data Science graduate with hands-on project experience in LLM applications, AI agents, machine learning, and computer vision. Built agent workflows and AI-assisted tools with Python, LangChain, LangGraph, and LLM APIs, and trained a YOLOv11 detection model. Currently a Quality Assurance Officer, applying software testing and REST API validation to AI-assisted QA automation.';
