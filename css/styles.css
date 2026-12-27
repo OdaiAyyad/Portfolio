@@ -302,6 +302,9 @@ section > .d-fig.wide { max-width: 100%; }
 .e-tiles small { font-size: 11px; font-weight: 700; color: var(--cyan); }
 .e-tiles b { font-size: 14px; flex: 1; }
 .e-tiles .wide { grid-column: span 2; }
+.e-toggle { margin: 24px 0 0; }
+.e-toggle + .e-tiles { margin-top: 10px; }
+.e-toggle + .e-tiles:not(.open) { display: none; }
 .e-certs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 #educationBody .e-certs .p-btn { padding: 3px 9px; border-radius: 8px; font-size: 11px; }
 
@@ -311,7 +314,7 @@ section > .d-fig.wide { max-width: 100%; }
 .e-road header div b, .e-road header div span { display: block; }
 .e-road header div span { font-size: 12px; color: var(--muted); }
 .e-road i { padding: 2px 9px; border-radius: 20px; border: 1px solid var(--amber); color: var(--amber); font-size: 11px; font-style: normal; font-weight: 700; }
-.e-dots { display: grid; grid-template-columns: repeat(25, 1fr); gap: 5px; margin: 14px 0 8px; }
+.e-dots { display: grid; grid-template-columns: repeat(auto-fill, 34px); gap: 5px; margin: 14px 0 8px; }
 .e-dots u { height: 10px; border-radius: 5px; background: var(--dim); }
 .e-dots u.done { background: linear-gradient(90deg, var(--cyan), var(--violet)); }
 .e-dots u.now { background: linear-gradient(90deg, var(--amber) 50%, transparent 50%); border: 2px solid var(--amber); }

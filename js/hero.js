@@ -15,10 +15,9 @@ const BLUE = 'var(--cyan)', PURPLE = 'var(--violet)', SKY = 'var(--sky)', PINK =
 const TOOLS = [
     ['python', 'Python', SKY], ['openai', 'OpenAI API', BLUE], ['langchain', 'LangChain', BLUE], ['langgraph', 'LangGraph', BLUE],
     ['claude', 'Claude Code', BLUE], ['tensorflow', 'TensorFlow', PURPLE], ['opencv', 'OpenCV', PURPLE], ['ultralytics', 'YOLOv11', PURPLE],
-    ['huggingface', 'Transformers', BLUE], ['scikitlearn', 'Scikit-learn', PURPLE], ['docker', 'Docker', SKY], ['fastapi', 'FastAPI', SKY],
+    ['huggingface', 'Transformers', BLUE], ['scikitlearn', 'Scikit-learn', PURPLE], ['docker', 'Docker', SKY],
     ['postman', 'Postman', PINK], ['playwright', 'Playwright', PINK], ['n8n', 'n8n', PINK], ['github', 'GitHub', SKY],
-    ['keras', 'Keras', PURPLE], ['jira', 'Jira', PINK], ['jest', 'Jest', PINK], ['git', 'Git', SKY],
-    ['cplusplus', 'C++', SKY]
+    ['keras', 'Keras', PURPLE], ['jira', 'Jira', PINK], ['jest', 'Jest', PINK], ['git', 'Git', SKY]
 ];
 
 /* Agreed for the hero: an agent picks tools, calm rotation. */

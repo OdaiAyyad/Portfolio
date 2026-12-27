@@ -23,7 +23,7 @@
     };
     /* current = the course being studied now; every course before it is finished. */
     const ROADMAP = {
-        title: 'Programming Advices roadmap', by: 'Certificate for each finished course', current: 5, total: 25,
+        title: 'Programming Advices roadmap', by: 'Certificate for each finished course', current: 5,
         certs: [['02 · Algorithms L1', FILE('programming-advices-02-algorithms-level-1')], ['03 · C++ L1', FILE('programming-advices-03-cpp-level-1')], ['04 · Algorithms L1 Solutions', FILE('programming-advices-04-algorithms-level-1-solutions')]]
     };
 
@@ -49,11 +49,12 @@
     const degree = () => `<article class="e-core degree anim with-net"><div>${head(DEGREE, 'Degree', 'degree')}${dates(DEGREE)}</div>${network()}</article>`;
 
     const dot = (i) => (i < ROADMAP.current - 1 ? 'done' : i === ROADMAP.current - 1 ? 'now' : '');
-    const roadmap = () => `<div class="e-road"><header><div><b>${ROADMAP.title}</b><span>${ROADMAP.by}</span></div><i>In progress</i></header><div class="e-dots" role="img" aria-label="On course ${ROADMAP.current} of more than ${ROADMAP.total}">${Array.from({ length: ROADMAP.total }, (_, i) => `<u class="${dot(i)}"></u>`).join('')}</div><p><b>${ROADMAP.current - 1}</b> finished · course <b>${ROADMAP.current}</b> in progress · ${ROADMAP.total}+ in the roadmap</p>${certs(ROADMAP)}</div>`;
+    const roadmap = () => `<div class="e-road"><header><div><b>${ROADMAP.title}</b><span>${ROADMAP.by}</span></div><i>In progress</i></header><div class="e-dots" role="img" aria-label="On course ${ROADMAP.current}">${Array.from({ length: ROADMAP.current }, (_, i) => `<u class="${dot(i)}"></u>`).join('')}</div><p><b>${ROADMAP.current - 1}</b> finished · course <b>${ROADMAP.current}</b> in progress</p>${certs(ROADMAP)}</div>`;
 
     const body = document.querySelector('#educationBody');
     const seen = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('play'); seen.unobserve(e.target); } }), { threshold: .5 });
 
-    body.innerHTML = `<div class="e-banner">${degree()}${PROGRAMS.map(program).join('')}</div>${title('Courses &amp; certificates')}<div class="e-tiles">${COURSES.map((c) => course(c)).join('')}${course(PATH, 'wide')}</div>${title('Learning in progress')}${roadmap()}`;
+    body.innerHTML = `<div class="e-banner">${degree()}${PROGRAMS.map(program).join('')}</div><button type="button" class="x-toggle e-toggle" aria-expanded="false">Courses &amp; certificates (${COURSES.length + 1}) <b>▾</b></button><div class="e-tiles">${COURSES.map((c) => course(c)).join('')}${course(PATH, 'wide')}</div>${title('Learning in progress')}${roadmap()}`;
+    body.querySelector('.e-toggle').addEventListener('click', (ev) => { const b = ev.currentTarget; b.setAttribute('aria-expanded', b.nextElementSibling.classList.toggle('open')); });
     body.querySelectorAll('.anim').forEach((el) => seen.observe(el));
 })();
