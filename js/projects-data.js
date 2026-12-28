@@ -8,18 +8,8 @@ const Projects = (() => {
 
     const FEATURED = [
         {
-            id: 'qa-agents-platform', name: 'AI-Assisted QA Agents Platform', short: 'QA Agents Platform', kind: 'Internal tool · JO Academy',
-            line: 'AI agents that write my test cases, run checks and draft bug reports. I review and decide.', fit: true,
-            what: 'A workspace of AI agents I built for my own QA work. Each agent takes one area, reads its requirements, writes test cases, runs checks and drafts bug reports. The agents do the preparation and the repetitive testing; I review the results and decide what is a bug.',
-            tools: [['claude', 'Claude Code'], ['playwright', 'Playwright'], ['jest', 'Jest'], ['docker', 'Docker'], ['jira', 'Jira']],
-            showcase: { title: 'The setup', src: 'assets/projects/qa-agents-platform/demo.svg', alt: 'Diagram: a QA engineer opens a portal that starts three kinds of agents, which follow shared rules and produce results that the engineer reviews', caption: 'A simplified diagram. It is an internal tool, so no code, screenshots or company data are shown.' },
-            how: [['Read', 'The agent collects the requirements into its own knowledge base; anything unclear becomes a question, not a guess'], ['Design', 'It writes test scenarios and test cases, each traced back to a requirement'], ['Run', 'API and UI checks run as scripts; the rest are tested by hand and recorded on the same page'], ['Report', 'A failure with evidence becomes a bug draft, checked for duplicates'], ['Review', 'I check it before anything is filed']],
-            limits: ['It supports a tester; it does not replace manual or exploratory testing.', 'An agent is only as good as the requirements it is given.', 'The code is private because it is built around internal systems.'],
-            internal: true
-        },
-        {
             id: 'driver-monitoring', name: 'Driver Monitoring & Traffic Sign Detection', short: 'Driver Monitoring', kind: 'Computer vision',
-            line: 'Two YOLOv11 models watch the road and the driver and speak alerts. I trained the traffic-sign one.', fit: true,
+            line: 'Two YOLOv11 models watch the road and the driver and speak alerts. I trained the traffic-sign one.', fit: true, inViewer: true,
             big: [['96.1%', 'mAP50, traffic signs (my model)'], ['90.9%', 'mAP50, driver monitoring'], ['8.6 FPS', 'full pipeline, GTX 1650']],
             what: 'A two-model YOLOv11 road-safety system built with a teammate: one model for the road camera (I trained the traffic-sign detector) and one for the in-cabin camera, with text-to-speech alerts for real-time use. Scores come from a held-out test set and were reproduced independently on a second machine.',
             tools: [['ultralytics', 'YOLOv11'], ['opencv', 'OpenCV'], ['python', 'Python']],
@@ -29,6 +19,16 @@ const Projects = (() => {
             how: [['Camera', 'In-cabin and road video, frame by frame'], ['Two YOLO11 models', 'Driver (5 classes) and traffic signs (15 classes), one model per camera'], ['Events', 'Detections become events such as "No Seatbelt"'], ['Alert rules', 'Minimum duration and cooldown, so a blink or one noisy frame never triggers'], ['Voice', 'Spoken on a background thread, so the video never pauses']],
             figures: [['assets/projects/driver-monitoring/tsd-confusion-matrix.png', 'Traffic signs, normalized confusion matrix (test split)'], ['assets/projects/driver-monitoring/dms-confusion-matrix.png', 'Driver monitoring, normalized confusion matrix (test split)']],
             limits: ['The model also boxes the tram signal in the demo, a signal type it was never trained on.', 'Red Light is the weakest traffic class (recall 0.68); Closed Eye and Cigarette recall is about 0.74.', 'Speed was measured on one laptop GPU (GTX 1650); it is not compared with other hardware.']
+        },
+        {
+            id: 'qa-agents-platform', name: 'AI-Assisted QA Agents Platform', short: 'QA Agents Platform', kind: 'Internal tool · JO Academy',
+            line: 'AI agents that write my test cases, run checks and draft bug reports. I review and decide.', fit: true, inViewer: true,
+            what: 'A workspace of AI agents I built for my own QA work. Each agent takes one area, reads its requirements, writes test cases, runs checks and drafts bug reports. The agents do the preparation and the repetitive testing; I review the results and decide what is a bug.',
+            tools: [['claude', 'Claude Code'], ['playwright', 'Playwright'], ['jest', 'Jest'], ['docker', 'Docker'], ['jira', 'Jira']],
+            showcase: { title: 'The setup', src: 'assets/projects/qa-agents-platform/demo.svg', alt: 'Diagram: a QA engineer opens a portal that starts three kinds of agents, which follow shared rules and produce results that the engineer reviews', caption: 'A simplified diagram. It is an internal tool, so no code, screenshots or company data are shown.' },
+            how: [['Read', 'The agent collects the requirements into its own knowledge base; anything unclear becomes a question, not a guess'], ['Design', 'It writes test scenarios and test cases, each traced back to a requirement'], ['Run', 'API and UI checks run as scripts; the rest are tested by hand and recorded on the same page'], ['Report', 'A failure with evidence becomes a bug draft, checked for duplicates'], ['Review', 'I check it before anything is filed']],
+            limits: ['It supports a tester; it does not replace manual or exploratory testing.', 'An agent is only as good as the requirements it is given.', 'The code is private because it is built around internal systems.'],
+            internal: true
         },
         {
             id: 'youtube-ai-agent', name: 'YouTube AI Agent', short: 'YouTube AI Agent', kind: 'Agentic AI',
@@ -70,7 +70,6 @@ const Projects = (() => {
         Object.assign(more('rag-exam-generator', 'RAG Question Answering & Exam Generator', 'Generative AI', 'Answers questions and writes exam questions from source material.',
             'Two Retrieval-Augmented Generation projects: one answers questions about 1,199 startups, the other uses a LangChain agent to write multiple-choice exam questions from a document. I tested both and made them say "I don\'t know" instead of making things up.',
             [['rag', 'RAG'], ['langchain', 'LangChain'], ['vectordb', 'FAISS'], ['groq', 'Groq']], 'RAG-Question-Answering'), {
-            fit: true,
             metrics: [['Right record found', 99.7], ['Answer keys confirmed', 95]], facts: [['30/30', 'questions about companies answered correctly'], ['19/20', 'exam answer keys confirmed by a second check'], ['5/5', 'off-document exam topics refused (was 0)'], ['30/30', 'made-up companies refused']],
             showcase: { src: 'assets/projects/rag-exam-generator/demo.webp', wide: true, alt: 'Three answers about companies, including one refusal, and two generated multiple-choice questions', caption: 'Real output from both projects.' },
             how: [['Embed', 'Company records and document chunks become vectors, computed locally'], ['Search', 'The closest text to the question or topic is retrieved'], ['Check', 'If it does not cover what was asked, the system says so'], ['Generate', 'The model writes the answer or the exam from that text only']],
