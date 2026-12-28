@@ -11,7 +11,7 @@ Owner: Odai Ayyad. Static site on GitHub Pages (`main` is live). Plain HTML/CSS/
 - Whenever any project is enhanced (GitHub or portfolio), add it to `RESUME_UPDATES.md` in the private Resumes-Hub repo (never in this public repo) in the same task. At the end of the editing round, apply all logged resume changes once, export the PDFs and copy the AI PDF to `assets/Odai_Ayyad_Resume.pdf`.
 - Verify before declaring done (check the page, phone layout, performance).
 - View every new photo before using it and ask approval before pushing new photos.
-- No images with women anywhere (including art or screen thumbnails). Project images must be real photos related to the project (Pexels is fine).
+- No images with women anywhere (including art or screen thumbnails). Project photos must be real photos related to the project (Pexels is fine); the Projects viewer may also show a project's moving demo or diagram.
 - Never publish documents that show a national ID number uncovered (e.g. the degree photo).
 - Do not ask for data before the data phase. Never guess missing dates; ask.
 
@@ -88,15 +88,17 @@ Owner: Odai Ayyad. Static site on GitHub Pages (`main` is live). Plain HTML/CSS/
 - Keep it simple and calm; motion only in a few places. Hide the page scrollbar. "Download Resume" capitalised.
 - Hero: side by side, neural sphere (tools on the surface, calm rotation .22 rad/s, tap-a-neuron ripple), name forming from dots on ONE line, title "AI & Data Science Graduate | Quality Assurance Officer", typed slogan "I build AI, then test it until I trust it.", two hero buttons, rounded-square social icons (email copies).
 - Background: current network below the hero; no lines between sections.
-- Colours: electric violet. Titles: Chakra Petch, numbered section titles. Name hover: floating labels. Tab icon: "OA" letters.
-- Sections: About = highlighted summary only; Skills = "Skills file" (languages inside); Projects = case tabs with their own detail page (boxed GitHub + live demo buttons); Experience = open timeline; Education as above; Volunteering = role climb stairs, rise only; Contact = compact copy cards with boxed Copy/Open buttons (no languages, no resume button).
+- Colours: three only, 60/30/10 (UI feedback, 28 Dec 2026): violet-black base, violet for borders and secondary details, cyan for highlights, numbers and buttons. No pink, amber or per-group skill colours; tool logos keep their own. Skills row titles are cyan. Titles: Chakra Petch, numbered section titles. Name hover: floating labels. Tab icon: "OA" letters.
+- Sections: About = highlighted summary only; Skills = "Skills file" (languages inside); Projects = playlist (see below), each with its own detail page (boxed GitHub + live demo buttons); Experience = open timeline (role stats are small plain text, never boxed like buttons); Education as above; Volunteering = role climb stairs, rise only; Contact = compact copy cards with boxed Copy/Open buttons (no languages, no resume button).
 - Theme round (final, 9 Dec 2026): Electric Violet in dark and light (`:root[data-theme="light"]` block in `css/styles.css`), mode Auto (follows the device; the button saves the visitor's choice in localStorage `theme`, script `js/theme.js` loaded in `<head>`), switch = round button top right (left of the button on `project.html`). Font pair Chakra Petch + Inter (`--name-k` scales the name because Chakra Petch is narrower than Orbitron). Car/film/game colour families rejected (kept in `design-lab/history/palettes/`).
+- Projects layout (28 Dec 2026, replaced the case tabs): list of all projects on the left (swipe row on phones), one viewer on the right with picture beside text at one fixed height for every project. Driver Monitoring is first and open by default. In `js/projects-data.js`: `line` = one-sentence description, `big` = the three numbers (else the first three `facts`, else the `how` steps), `inViewer` = show `showcase` in the viewer instead of the photo (`fit` shows it whole). Set `inViewer` when a project gets a moving demo. Stacking wide screenshots above the text was rejected (cut off, uneven height).
+- Degree stays under Education, not inside Experience (28 Dec 2026).
 - Hero visual: the neural sphere is FINAL. Five alternatives (circuit board, constellation, DNA helix, build-test-trust, radar) were rejected on 10 Dec 2026; do not propose other tool visuals unless asked.
 - Navigation: floating dock (`js/dock.js`) on desktop above 900px, names on hover only, no grow effect. Phones still use the top bar (phone navigation is a later phase). `project.html` keeps its top bar.
 
 ## Visual identity (source of truth: CSS variables at the top of `css/styles.css`)
 - Theme: dark "neural network" look, electric violet + cyan on a deep violet-black background. Calm, readable, minimal effects.
-- Palette: `--bg #0b0718`, `--card #170f33`, `--card-deep #110b27`, `--node #1b123b`, `--cyan #22d3ee`, `--violet #a855f7`, `--text #f1f5f9`, `--sub #cbd5e1`, `--muted #94a3b8`; borders `--line` cyan @ .24 alpha, `--line2` violet @ .30 alpha. Cyan = main accent (slogan, highlights); violet = secondary.
+- Palette: `--bg #0b0718`, `--card #170f33`, `--card-deep #110b27`, `--node #1b123b`, `--cyan #22d3ee`, `--violet #a855f7`, `--text #f1f5f9`, `--sub #cbd5e1`, `--muted #94a3b8`; borders `--line` violet @ .32 alpha, `--line2` violet @ .45 alpha. Cyan = accent, about 10% (slogan, highlights, numbers); violet = secondary, about 30% (borders, QA highlight, in-progress marks).
 - Fonts (Google Fonts, linked in `index.html`): Chakra Petch 500-700 for name, headings and logo (`--display`; replaced Orbitron); Inter 300-800 for body; JetBrains Mono for mono/code bits.
 - Motifs: neurons/dots and links (sphere, name forming from dots, network background below hero, floating-label name hover, dock), rounded-square tiles/icons (tool tiles 40px, radius 12px; 28px on phones), boxed outlined buttons that fill on hover/press, outlined back-to-top button bottom right.
 - Solid means ONE flat colour: no corner glows or auras. Backgrounds stay quiet; no blurry halos.
@@ -110,4 +112,5 @@ Owner: Odai Ayyad. Static site on GitHub Pages (`main` is live). Plain HTML/CSS/
 ## Phases
 1. Behaviour and animation: done. 2. Colours/fonts: done. 3. Data phase (certificates, course names, volunteering dates, QA numbers, QA platform GitHub link): in progress. 4. Project detail pages and live demos (Odai builds demos; GitHub Pages is static, demos with secrets need a back end).
 - Still missing: Unihance AI Agents & Transformers, LLMs & GPT, Deep Learning, Programming Advices 01, course 05 name, current QA numbers, volunteering dates, QA platform GitHub link, hero pitch line approval.
+- Pending from the 28 Dec 2026 UI feedback: order certificates by date, newest first. Needs dates for AI Agents & Transformers, LLMs & GPT and IBM Python Basics, and Odai's check of the Correlation One end date (site says Jan 2025; the certificate says achieved 8 Mar 2025).
 - Possible later cleanup: unused `assets/location-map.webp`.
