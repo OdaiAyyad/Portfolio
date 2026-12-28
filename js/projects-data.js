@@ -32,7 +32,7 @@ const Projects = (() => {
         },
         {
             id: 'youtube-ai-agent', name: 'YouTube AI Agent', short: 'YouTube AI Agent', kind: 'Agentic AI',
-            line: 'Paste a video link and get chapters, titles and Shorts ideas, with every quote checked.',
+            line: 'Paste a video link and get chapters, titles and Shorts ideas, with every quote checked.', fit: true, inViewer: true,
             big: [['54/54', 'checks passed after self-correction'], ['6', 'real videos tested'], ['20', 'automated tests']],
             what: 'Paste a YouTube link and get chapters, titles, a description, a thumbnail and Shorts ideas. The agent checks every quote and timestamp against what the video actually says, and fixes what fails.',
             tools: [['claude', 'Claude'], ['python', 'Python'], ['streamlit', 'Streamlit'], ['agents', 'AI agent']],
