@@ -11,13 +11,13 @@ const INTRO = 1600;
 const SECTIONS = ['About', 'Skills', 'Projects', 'Experience', 'Education', 'Volunteering', 'Contact'];
 
 /* Real tools from the resume, most AI-related first (phones show the first 16). */
-const BLUE = 'var(--cyan)', PURPLE = 'var(--violet)', SKY = 'var(--sky)', PINK = 'var(--pink)';
+const BLUE = 'var(--cyan)', PURPLE = 'var(--violet)';
 const TOOLS = [
-    ['python', 'Python', SKY], ['openai', 'OpenAI API', BLUE], ['langchain', 'LangChain', BLUE], ['langgraph', 'LangGraph', BLUE],
+    ['python', 'Python', PURPLE], ['openai', 'OpenAI API', BLUE], ['langchain', 'LangChain', BLUE], ['langgraph', 'LangGraph', BLUE],
     ['claude', 'Claude Code', BLUE], ['tensorflow', 'TensorFlow', PURPLE], ['opencv', 'OpenCV', PURPLE], ['ultralytics', 'YOLOv11', PURPLE],
-    ['huggingface', 'Transformers', BLUE], ['scikitlearn', 'Scikit-learn', PURPLE], ['docker', 'Docker', SKY],
-    ['postman', 'Postman', PINK], ['playwright', 'Playwright', PINK], ['n8n', 'n8n', PINK], ['github', 'GitHub', SKY],
-    ['keras', 'Keras', PURPLE], ['jira', 'Jira', PINK], ['jest', 'Jest', PINK], ['git', 'Git', SKY]
+    ['huggingface', 'Transformers', BLUE], ['scikitlearn', 'Scikit-learn', PURPLE], ['docker', 'Docker', PURPLE],
+    ['postman', 'Postman', PURPLE], ['playwright', 'Playwright', PURPLE], ['n8n', 'n8n', PURPLE], ['github', 'GitHub', PURPLE],
+    ['keras', 'Keras', PURPLE], ['jira', 'Jira', PURPLE], ['jest', 'Jest', PURPLE], ['git', 'Git', PURPLE]
 ];
 
 /* Agreed for the hero: an agent picks tools, calm rotation. */

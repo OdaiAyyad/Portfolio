@@ -9,7 +9,7 @@ const Projects = (() => {
     const FEATURED = [
         {
             id: 'qa-agents-platform', name: 'AI-Assisted QA Agents Platform', short: 'QA Agents Platform', kind: 'Internal tool · JO Academy',
-            result: 'Test design to bug drafting', note: 'AI-assisted QA work',
+            line: 'AI agents that write my test cases, run checks and draft bug reports. I review and decide.', fit: true,
             what: 'A workspace of AI agents I built for my own QA work. Each agent takes one area, reads its requirements, writes test cases, runs checks and drafts bug reports. The agents do the preparation and the repetitive testing; I review the results and decide what is a bug.',
             tools: [['claude', 'Claude Code'], ['playwright', 'Playwright'], ['jest', 'Jest'], ['docker', 'Docker'], ['jira', 'Jira']],
             showcase: { title: 'The setup', src: 'assets/projects/qa-agents-platform/demo.svg', alt: 'Diagram: a QA engineer opens a portal that starts three kinds of agents, which follow shared rules and produce results that the engineer reviews', caption: 'A simplified diagram. It is an internal tool, so no code, screenshots or company data are shown.' },
@@ -19,7 +19,8 @@ const Projects = (() => {
         },
         {
             id: 'driver-monitoring', name: 'Driver Monitoring & Traffic Sign Detection', short: 'Driver Monitoring', kind: 'Computer vision',
-            result: '96.1% mAP50', note: 'traffic signs (my model) · 90.9% driver monitoring · top 7 of 125 interns',
+            line: 'Two YOLOv11 models watch the road and the driver and speak alerts. I trained the traffic-sign one.', fit: true,
+            big: [['96.1%', 'mAP50, traffic signs (my model)'], ['90.9%', 'mAP50, driver monitoring'], ['8.6 FPS', 'full pipeline, GTX 1650']],
             what: 'A two-model YOLOv11 road-safety system built with a teammate: one model for the road camera (I trained the traffic-sign detector) and one for the in-cabin camera, with text-to-speech alerts for real-time use. Scores come from a held-out test set and were reproduced independently on a second machine.',
             tools: [['ultralytics', 'YOLOv11'], ['opencv', 'OpenCV'], ['python', 'Python']],
             link: REPO('YOLOv11-Powered-Real-Time-Driver-Monitoring-and-Traffic-Sign-Detection-System'),
@@ -31,7 +32,8 @@ const Projects = (() => {
         },
         {
             id: 'youtube-ai-agent', name: 'YouTube AI Agent', short: 'YouTube AI Agent', kind: 'Agentic AI',
-            result: '54/54 checks', note: 'after the agent corrects itself · 6 real videos',
+            line: 'Paste a video link and get chapters, titles and Shorts ideas, with every quote checked.',
+            big: [['54/54', 'checks passed after self-correction'], ['6', 'real videos tested'], ['20', 'automated tests']],
             what: 'Paste a YouTube link and get chapters, titles, a description, a thumbnail and Shorts ideas. The agent checks every quote and timestamp against what the video actually says, and fixes what fails.',
             tools: [['claude', 'Claude'], ['python', 'Python'], ['streamlit', 'Streamlit'], ['agents', 'AI agent']],
             metrics: [['First draft', 89], ['Self-corrected', 100]], facts: [['164 min', 'of video tested'], ['22.8 s', 'median per video'], ['54', 'checks across 6 videos'], ['20', 'automated tests']],
@@ -42,7 +44,8 @@ const Projects = (() => {
         },
         {
             id: 'jira-daily-summary', name: 'n8n Jira Daily Summary', short: 'Jira Daily Summary', kind: 'Workflow automation',
-            result: '14/14 scenarios', note: 'passed end to end · a report by email every working day',
+            line: 'Emails me the tickets I tested and the bugs I opened on my last working day.',
+            big: [['14/14', 'end-to-end scenarios passed'], ['5', 'bugs found and fixed'], ['0.18 s', '10-ticket report, local test, i5-10300H']],
             what: 'An n8n workflow that emails me what I did in Jira on my last working day: tickets I tested and bugs I opened, with links ready for the timesheet. I tested it against a simulated Jira, which exposed bugs that silently dropped tickets, and fixed them.',
             tools: [['n8n', 'n8n'], ['jira', 'Jira'], ['docker', 'Docker'], ['gmail', 'Gmail']],
             metrics: [['Before fixes', 71], ['After fixes', 100]], facts: [['14', 'end-to-end test scenarios'], ['5', 'bugs found and fixed'], ['0.18 s', 'to send a 10-ticket report in local tests'], ['60/60', 'tickets listed (was 50)']],
@@ -67,6 +70,7 @@ const Projects = (() => {
         Object.assign(more('rag-exam-generator', 'RAG Question Answering & Exam Generator', 'Generative AI', 'Answers questions and writes exam questions from source material.',
             'Two Retrieval-Augmented Generation projects: one answers questions about 1,199 startups, the other uses a LangChain agent to write multiple-choice exam questions from a document. I tested both and made them say "I don\'t know" instead of making things up.',
             [['rag', 'RAG'], ['langchain', 'LangChain'], ['vectordb', 'FAISS'], ['groq', 'Groq']], 'RAG-Question-Answering'), {
+            fit: true,
             metrics: [['Right record found', 99.7], ['Answer keys confirmed', 95]], facts: [['30/30', 'questions about companies answered correctly'], ['19/20', 'exam answer keys confirmed by a second check'], ['5/5', 'off-document exam topics refused (was 0)'], ['30/30', 'made-up companies refused']],
             showcase: { src: 'assets/projects/rag-exam-generator/demo.webp', wide: true, alt: 'Three answers about companies, including one refusal, and two generated multiple-choice questions', caption: 'Real output from both projects.' },
             how: [['Embed', 'Company records and document chunks become vectors, computed locally'], ['Search', 'The closest text to the question or topic is retrieved'], ['Check', 'If it does not cover what was asked, the system says so'], ['Generate', 'The model writes the answer or the exam from that text only']],
@@ -99,7 +103,7 @@ const Projects = (() => {
         Object.assign(more('youtube-video-summary', 'YouTube Video Summary', 'AI productivity', 'Turns a YouTube link into the main points, in Arabic or English.',
             'Paste a YouTube link and get the main points and the full transcript, in Arabic or English. Whisper turns the speech into text and a language model summarizes it, so a long video can be read in a minute.',
             [['summary', 'Summarization'], ['groq', 'Groq'], ['streamlit', 'Streamlit'], PY], 'YouTube-Video-Summary'), {
-            metrics: [['English speech', 96.1], ['Arabic speech', 88.5]], facts: [['33 s', 'to summarize an 18 minute speech'], ['96.1%', 'of English words transcribed correctly'], ['88.5%', 'of Arabic words transcribed correctly']],
+            metrics: [['English speech', 96.1], ['Arabic speech', 88.5]], facts: [['96.1%', 'of English words transcribed correctly'], ['33 s', 'to summarize an 18 minute speech'], ['88.5%', 'of Arabic words transcribed correctly']],
             showcase: { src: 'assets/projects/youtube-video-summary/demo.webp', wide: true, alt: 'The app showing a bullet point summary of President Kennedy\'s speech at Rice University', caption: 'A real run on President Kennedy\'s 18 minute speech at Rice University.' },
             how: [['Download', 'The audio is taken from the video and cut into 10 minute pieces'], ['Transcribe', 'Whisper turns each piece into text'], ['Summarize', 'A language model writes the main points; long videos are summarized part by part']],
             limits: ['The summary can blur details, so check numbers against the transcript.', 'Accuracy was measured on 30 clear recordings per language; noisy audio will do worse.', 'The free service limits how much audio can be processed per day.']
